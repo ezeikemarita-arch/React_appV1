@@ -45,7 +45,7 @@ function ModernTemplate1({ formData }) {
       {/* CV BODY */}
       <main className="grid grid-cols-3 gap-8 px-8 py-10">
         {/* LEFT COLUMN */}
-        <aside className="col-span-1">
+        <aside className="col-span-1 break-words whitespace-normal max-w-full overflow-hidden">
 
           {/* Skills */}
           <section className="mb-8">
@@ -166,19 +166,17 @@ function ModernTemplate1({ formData }) {
 
 
         {/* RIGHT COLUMN */}
-        <div className="col-span-2">
+        <div className="col-span-2 break-words whitespace-normal max-w-full overflow-hidden">
           {/* Summary */}
           <section className="mb-8">
             <h2 className="text-lg font-bold text-[#080D2B] border-b-2 border-purple-500 pb-2 mb-4">
               PROFESSIONAL SUMMARY
             </h2>
 
-            <p className="text-sm text-gray-700 leading-7 break-words">
+            <p className="text-sm text-gray-700 leading-7">
               {formData?.professionalSummary || "Your professional summary will appear here."}
             </p>
           </section>
-
-
 
 
 
@@ -212,7 +210,7 @@ function ModernTemplate1({ formData }) {
                     {experience.startDate} – {experience.endDate}
                   </p>
 
-                  <p className="text-sm text-gray-700 leading-6 mt-3 whitespace-pre-line break-words">
+                  <p className="text-sm text-gray-700 leading-6 mt-3 whitespace-pre-line">
                     {experience.description}
                   </p>
                 </div>
@@ -242,7 +240,7 @@ function ModernTemplate1({ formData }) {
                     {project.name}
                   </h3>
 
-                  <p className="text-sm text-gray-700 mt-1 break-words">
+                  <p className="text-sm text-gray-700 mt-1">
                     {project.description}
                   </p>
 

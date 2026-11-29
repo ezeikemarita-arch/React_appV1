@@ -1,6 +1,7 @@
 import Header from '../Home_Components/Header.jsx';
 import { useState } from 'react';
 import { useLocation } from "react-router-dom";
+
 import ModernTemplate1 from '../Template_Component/ModernTemplate1.jsx';
 import ModernTemplate2 from '../Template_Component/ModernTemplate2.jsx';
 import ModernTemplate3 from '../Template_Component/ModernTemplate3.jsx';
@@ -1621,6 +1622,9 @@ function CVBuilder() {
           </p>
         </div>
 
+
+
+
         {/* MODERN TEMPLATES */}
         {selectedTemplate === "ModernTemplate1" && (
           <div className="w-full flex justify-center">
@@ -1665,6 +1669,7 @@ function CVBuilder() {
                   certifications,
                   projects,
                   languages,
+                  awards,
                 }}
               />
             </div>
@@ -1690,6 +1695,7 @@ function CVBuilder() {
                   certifications,
                   projects,
                   languages,
+                  awards,
                 }}
               />
             </div>
@@ -1743,7 +1749,8 @@ function CVBuilder() {
                   workExperience,
                   certifications,
                   projects,
-                  languages,
+                  languages, 
+                  awards,
                 }}
               />
             </div>
@@ -1754,7 +1761,7 @@ function CVBuilder() {
 
         {selectedTemplate === "ProfessionalTemplate3" && (
           <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.80] mt-8">
+            <div className="origin-top scale-[0.70] mt-8">
               <ProfessionalTemplate3
                 formData={{
                   fullName,
@@ -1770,6 +1777,7 @@ function CVBuilder() {
                   certifications,
                   projects,
                   languages,
+                  awards,
                 }}
               />
             </div>

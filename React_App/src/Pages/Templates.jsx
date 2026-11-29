@@ -231,12 +231,16 @@ function Templates(){
 
                     <div className="flex justify-between mt-4 align-center gap-4">
                       <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full ">
-                        <Link to="/templates">View preview</Link>
+                        <Link to="/">View preview</Link>
                       </button>
 
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">Use Template</Link>
-                      </button>
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ProfessionalTemplate1" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -265,9 +269,13 @@ function Templates(){
                         <Link to="/templates">View preview</Link>
                       </button>
 
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">Use Template</Link>
-                      </button>
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ProfessionalTemplate2" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -295,9 +303,13 @@ function Templates(){
                         <Link to="/templates">View preview</Link>
                       </button>
 
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">Use Template</Link>
-                      </button>
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ProfessionalTemplate3" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
                     </div>
                   </div>
                 </div>

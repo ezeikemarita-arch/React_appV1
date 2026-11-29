@@ -1,20 +1,22 @@
-const ProfessionalTemplate3 = () => {
+const ProfessionalTemplate3 = ({ formData }) => {
   return (
     <div className="bg-[#c5c3dc] p-10 min-h-screen">
       <div className="bg-white w-[800px] min-h-[1100px] mx-auto">
         <div className="grid grid-cols-[1.2fr_0.8fr] min-h-[1100px]">
 
           {/* Left Column */}
-          <div className="p-10">
+          <div className="p-10 break-words whitespace-normal max-w-full overflow-hidden">
             <div className="mb-10">
-              <h1 className="text-4xl font-bold tracking-wide text-gray-900">
-                Alex Morgan
+              <h1 className="text-4xl font-bold tracking-wide text-gray-900 break-words">
+                {formData?.fullName || "YOUR NAME"}
               </h1>
 
               <p className="text-sm tracking-[4px] text-gray-500 mt-2">
-                MARKETING SPECIALIST
+                {formData?.professionalTitle || "YOUR PROFESSIONAL TITLE"}
               </p>
             </div>
+
+
 
 
             {/* PROFILE */}
@@ -23,11 +25,9 @@ const ProfessionalTemplate3 = () => {
                 PROFILE
               </h2>
 
-              <p className="text-sm text-gray-600 leading-7">
-                A dedicated and results-driven professional with experience in
-                managing projects, collaborating with teams, and delivering
-                quality results. Passionate about continuous learning,
-                professional growth, and solving problems effectively.
+              <p className="text-sm text-gray-600 leading-7 break-words whitespace-pre-wrap">
+                {formData?.professionalSummary ||
+                "Your professional summary will appear here."}
               </p>
             </div>
 
@@ -39,23 +39,33 @@ const ProfessionalTemplate3 = () => {
                 EXPERIENCE
               </h2>
 
-              <div className="mb-6">
-                <h3 className="text-base font-semibold text-gray-800">
-                  Marketing Manager
-                </h3>
+              {formData?.workExperience?.length > 0 ? (
+                formData.workExperience.map((job) => (
+                  <div key={job.id} className="mb-6 break-words">
+                    <h3 className="text-base font-semibold text-gray-800">
+                      {job.jobTitle}
+                    </h3>
 
-                <p className="text-sm text-gray-500 mt-1">
-                  Bright Media Studio | 2022 – 2025
+                    <p className="text-sm text-gray-500 mt-1">
+                      {job.company} | {job.startDate} – {job.endDate}
+                    </p>
+
+                    <p className="text-xs text-gray-500 mt-1">
+                      {job.employmentType} {job.location && `| ${job.location}`}
+                    </p>
+
+                    <p className="text-sm text-gray-600 leading-7 mt-3 whitespace-pre-wrap">
+                      {job.description}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-gray-600">
+                  Work experience will appear here.
                 </p>
+              )}
 
-                <ul className="text-sm text-gray-600 leading-7 mt-3 list-disc pl-5">
-                  <li>Managed marketing campaigns and brand development.</li>
-                  <li>Collaborated with teams to improve project outcomes.</li>
-                  <li>Analyzed performance and developed growth strategies.</li>
-                </ul>
-              </div>
-
-              <div>
+              {/* <div>
                 <h3 className="text-base font-semibold text-gray-800">
                   Marketing Assistant
                 </h3>
@@ -69,8 +79,9 @@ const ProfessionalTemplate3 = () => {
                   <li>Prepared reports and assisted with team projects.</li>
                   <li>Maintained communication with clients and stakeholders.</li>
                 </ul>
-              </div>
+              </div> */}
             </div>
+
 
 
 
@@ -80,20 +91,64 @@ const ProfessionalTemplate3 = () => {
                 PROJECTS
               </h2>
 
-              <div className="mb-5">
-                <h3 className="text-sm font-semibold text-gray-800">
-                  Marketing Campaign Redesign
-                </h3>
+              {formData?.projects?.length > 0 ? (
+                formData.projects.map((project) => (
+                  <div key={project.id} className="mb-5 break-words">
+                    <h3 className="text-sm font-semibold text-gray-800">
+                      {project.name}
+                    </h3>
 
-                <p className="text-xs text-gray-500 mt-1">
-                  2024
-                </p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      {project.technologies}
+                    </p>
 
-                <p className="text-sm text-gray-600 leading-6 mt-2">
-                  Redesigned a marketing campaign to improve brand visibility
-                  and customer engagement.
+                    <p className="text-sm text-gray-600 leading-6 mt-2 whitespace-pre-wrap">
+                      {project.description}
+                    </p>
+
+                    {project.projectUrl && (
+                      <p className="text-xs text-blue-600 break-all mt-1">
+                        {project.projectUrl}
+                      </p>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-gray-600">
+                  Projects will appear here.
                 </p>
-              </div>
+              )}
+            </div>
+
+
+
+            {/* AWARDS */}
+            <div className="mb-8">
+              <h2 className="text-sm font-bold tracking-[3px] text-gray-900 mb-4 border-b border-[#b7a9c9] pb-2">
+                AWARDS
+              </h2>
+
+              {formData?.awards?.length > 0 ? (
+                formData.awards.map((award) => (
+                  <div key={award.id} className="mb-4 break-words">
+                    <h3 className="text-sm font-semibold text-gray-800">
+                      {award.name}
+                    </h3>
+
+                    <p className="text-xs text-gray-500 mt-1">
+                      {award.issuingOrganisation} | {award.date}
+                    </p>
+
+                    <p className="text-sm text-gray-600 leading-6 mt-2 whitespace-pre-wrap">
+                      {award.description}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-gray-600">
+                  Awards will appear here.
+                </p>
+              )}
             </div>
           </div>
 
@@ -104,7 +159,7 @@ const ProfessionalTemplate3 = () => {
 
 
           {/* Right Column */}
-          <div className="bg-[#f1f1f3] p-8">
+          <div className="bg-[#f1f1f3] p-8 break-words whitespace-normal max-w-full overflow-hidden">
 
             {/* CONTACT */}
             <div className="bg-[#252525] text-white p-5 mb-10">
@@ -112,12 +167,12 @@ const ProfessionalTemplate3 = () => {
                 CONTACT
               </h2>
 
-              <div className="space-y-3 text-xs text-gray-300">
-                <p>alex@email.com</p>
-                <p>+234 800 000 0000</p>
-                <p>Lagos, Nigeria</p>
-                <p>linkedin.com/in/alexmorgan</p>
-                <p>alexmorgan.com</p>
+              <div className="space-y-3 text-xs text-gray-300 break-words">
+                <p>{formData?.email || "your@email.com"}</p>
+                <p>{formData?.phoneNumber || "+234 800 000 0000"}</p>
+                <p>{formData?.location || "Your Location"}</p>
+                <p>{formData?.linkedIn || "LinkedIn profile"}</p>
+                <p>{formData?.portfolio || "Portfolio website"}</p>
               </div>
             </div>
 
@@ -129,33 +184,31 @@ const ProfessionalTemplate3 = () => {
                 EDUCATION
               </h2>
 
-              <div className="mb-5">
-                <h3 className="text-sm font-semibold text-gray-800">
-                  University of Lagos
-                </h3>
+              {formData?.educations?.length > 0 ? (
+                formData.educations.map((education) => (
+                  <div key={education.id} className="mb-5 break-words">
+                    <h3 className="text-sm font-semibold text-gray-800">
+                      {education.name}
+                    </h3>
 
-                <p className="text-sm text-gray-600 mt-1">
-                  B.Sc. Computer Science
+                    <p className="text-sm text-gray-600 mt-1">
+                      {education.qualification}
+                    </p>
+
+                    <p className="text-sm text-gray-600">
+                      {education.fieldOfStudy}
+                    </p>
+
+                    <p className="text-xs text-gray-500 mt-1">
+                      {education.startDate} – {education.graduationDate}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-gray-600">
+                  Education details will appear here.
                 </p>
-
-                <p className="text-xs text-gray-500 mt-1">
-                  2021 – 2025
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-sm font-semibold text-gray-800">
-                  Lagos State Polytechnic
-                </h3>
-
-                <p className="text-sm text-gray-600 mt-1">
-                  Diploma in Computer Science
-                </p>
-
-                <p className="text-xs text-gray-500 mt-1">
-                  2019 – 2021
-                </p>
-              </div>
+              )}
             </div>
 
 
@@ -167,12 +220,15 @@ const ProfessionalTemplate3 = () => {
               </h2>
 
               <ul className="space-y-2 text-sm text-gray-600">
-                <li>Project Management</li>
-                <li>Communication</li>
-                <li>Team Collaboration</li>
-                <li>Problem Solving</li>
-                <li>Microsoft Office</li>
-                <li>Leadership</li>
+                {formData?.skills?.length > 0 ? (
+                  formData.skills.map((skill, index) => (
+                    <li key={index} className="break-words">
+                      {skill}
+                    </li>
+                  ))
+                ) : (
+                  <li>Skills will appear here.</li>
+                )}
               </ul>
             </div>
 
@@ -184,27 +240,52 @@ const ProfessionalTemplate3 = () => {
                 CERTIFICATIONS
               </h2>
 
-              <div className="mb-4">
-                <h3 className="text-sm font-semibold text-gray-800">
-                  Google Digital Marketing
-                </h3>
+              {formData?.certifications?.length > 0 ? (
+                formData.certifications.map((cert) => (
+                  <div key={cert.id} className="mb-4 break-words">
+                    <h3 className="text-sm font-semibold text-gray-800">
+                      {cert.name}
+                    </h3>
 
-                <p className="text-xs text-gray-500 mt-1">
-                  Google | 2024
+                    <p className="text-xs text-gray-500 mt-1">
+                      {cert.organisation} | {cert.issueDate}
+                    </p>
+
+                    {cert.credentialUrl && (
+                      <p className="text-xs text-blue-600 break-all mt-1">
+                        {cert.credentialUrl}
+                      </p>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-gray-600">
+                  Certifications will appear here.
                 </p>
-              </div>
-
-              <div>
-                <h3 className="text-sm font-semibold text-gray-800">
-                  Project Management Fundamentals
-                </h3>
-
-                <p className="text-xs text-gray-500 mt-1">
-                  Coursera | 2023
-                </p>
-              </div>
+              )}
             </div>
             
+
+
+            {/* LANGUAGES */}
+            <div className="mb-8">
+              <h2 className="text-sm font-bold tracking-[3px] text-gray-900 mb-4 border-b border-[#b7a9c9] pb-2">
+                LANGUAGES
+              </h2>
+
+              <div className="space-y-2 text-sm text-gray-600">
+                {formData?.languages?.length > 0 ? (
+                  formData.languages.map((language) => (
+                    <p key={language.id} className="break-words">
+                      <span className="font-semibold">{language.name}</span>
+                      {" "}· {language.proficiency}
+                    </p>
+                  ))
+                ) : (
+                  <p>Languages will appear here.</p>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
