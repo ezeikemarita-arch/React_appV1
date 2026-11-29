@@ -1,6 +1,6 @@
 
 
-const GraduateTemplate2 = () => {
+const GraduateTemplate2 = ({ formData }) => {
   return (
     <div className="w-[800px] min-h-[1100px] bg-white text-[#252525] p-12 font-sans">
 
@@ -11,22 +11,29 @@ const GraduateTemplate2 = () => {
         </p>
 
         <h1 className="text-4xl font-bold tracking-wide">
-          OLIVIA ANDERSON
+          {formData?.fullName || "YOUR NAME"}
         </h1>
 
         <p className="text-sm tracking-[2px] text-gray-300 mt-2">
-          RECENT GRADUATE
+          {formData?.professionalTitle || "RECENT GRADUATE"}
         </p>
       </header>
 
+
+
+
       {/* CONTACT */}
       <div className="flex flex-wrap gap-x-7 gap-y-2 py-5 border-b border-gray-300 text-xs text-gray-600">
-        <span>olivia@email.com</span>
-        <span>+234 801 234 5678</span>
-        <span>Lagos, Nigeria</span>
-        <span>linkedin.com/in/olivia</span>
-        <span>portfolio.com</span>
+        {formData?.email || "Email address"}
+        {formData?.phoneNumber || "Phone number"}
+        {formData?.location || "Location"}
+        {formData?.linkedIn}
+        {formData?.portfolio}folio.com
       </div>
+
+
+
+
 
       {/* BODY */}
       <div className="grid grid-cols-[0.9fr_1.1fr] gap-9 mt-8">
@@ -41,34 +48,42 @@ const GraduateTemplate2 = () => {
             </h2>
             <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
 
-            <p className="text-xs leading-6 text-gray-600">
-              Recent graduate with a strong academic foundation and
-              practical experience through projects and professional
-              opportunities. Adaptable, organized and eager to contribute
-              to a growing team.
+            <p className="text-xs leading-6 text-gray-600 break-words whitespace-pre-wrap">
+              {formData?.professionalSummary || "Your professional summary will appear here."}
             </p>
           </section>
+
+
+
 
           {/* EDUCATION */}
           <section className="mb-9">
             <h2 className="text-sm font-bold tracking-[2px] mb-3">
               EDUCATION
             </h2>
+
             <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
 
-            <h3 className="text-sm font-bold">
-              B.Sc. Computer Science
-            </h3>
-            <p className="text-xs text-gray-600 mt-1">
-              University of Lagos
-            </p>
-            <p className="text-xs text-gray-500 mt-1">
-              2021 – 2025
-            </p>
-            <p className="text-xs text-gray-600 mt-2 leading-5">
-              Relevant Field of Study: Software Development
-            </p>
+            {formData?.educations?.map((education) => (
+              <div key={education.id} className="mb-4 break-words">
+                <h3 className="text-sm font-bold">
+                  {education.qualification}
+                </h3>
+                <p className="text-xs text-gray-600 mt-1">
+                  {education.name}
+                </p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {education.startDate} – {education.graduationDate}
+                </p>
+                <p className="text-xs text-gray-600 mt-2 leading-5">
+                  {education.fieldOfStudy}
+                </p>
+              </div>
+            ))}
           </section>
+
+
+
 
           {/* SKILLS */}
           <section className="mb-9">
@@ -78,13 +93,16 @@ const GraduateTemplate2 = () => {
             <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
 
             <ul className="text-xs text-gray-600 space-y-3">
-              <li>• Communication</li>
-              <li>• Team Collaboration</li>
-              <li>• Problem Solving</li>
-              <li>• Java Programming</li>
-              <li>• Time Management</li>
+              {formData?.skills?.map((skill, index) => (
+                <li key={index} className="break-words">
+                  • {skill}
+                </li>
+              ))}
             </ul>
           </section>
+
+
+
 
           {/* CERTIFICATIONS */}
           <section>
@@ -93,15 +111,27 @@ const GraduateTemplate2 = () => {
             </h2>
             <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
 
-            <h3 className="text-xs font-semibold">
-              Java Programming Certificate
-            </h3>
-            <p className="text-xs text-gray-500 mt-1">
-              2025
-            </p>
+            {formData?.certifications?.map((certification) => (
+              <div key={certification.id} className="mb-4 break-words">
+                <h3 className="text-xs font-semibold">
+                  {certification.name}
+                </h3>
+                <p className="text-xs text-gray-500 mt-1">
+                  {certification.organisation}
+                </p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {certification.issueDate}
+                </p>
+              </div>
+            ))}
           </section>
-
         </div>
+
+
+
+
+
+
 
         {/* RIGHT COLUMN */}
         <div>
@@ -113,22 +143,39 @@ const GraduateTemplate2 = () => {
             </h2>
             <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
 
-            <h3 className="text-sm font-bold">
-              Junior Software Developer
-            </h3>
-            <p className="text-xs text-[#6D9691] mt-1">
-              BrightTech Solutions
-            </p>
-            <p className="text-xs text-gray-500 mt-1">
-              June 2024 – December 2024
-            </p>
+            {formData?.workExperience?.map((experience) => (
+              <div key={experience.id} className="mb-5 break-words">
+                <h3 className="text-sm font-bold">
+                  {experience.jobTitle}
+                </h3>
 
-            <ul className="text-xs text-gray-600 leading-6 mt-3">
+                <p className="text-xs text-[#6D9691] mt-1">
+                  {experience.company}
+                </p>
+
+                <p className="text-xs text-gray-500 mt-1">
+                  {experience.startDate} – {experience.endDate}
+                </p>
+
+                <p className="text-xs text-gray-600 mt-1">
+                  {experience.employmentType}
+                </p>
+
+                <p className="text-xs text-gray-600 leading-6 mt-3 whitespace-pre-wrap">
+                  {experience.description}
+                </p>
+              </div>
+            ))}
+
+            {/* <ul className="text-xs text-gray-600 leading-6 mt-3">
               <li>• Assisted with developing and testing software features.</li>
               <li>• Collaborated with team members on development tasks.</li>
               <li>• Helped identify and resolve application issues.</li>
-            </ul>
+            </ul> */}
           </section>
+
+
+
 
           {/* PROJECTS */}
           <section className="mb-9">
@@ -137,30 +184,79 @@ const GraduateTemplate2 = () => {
             </h2>
             <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
 
-            <h3 className="text-sm font-bold">
-              Student Management System
-            </h3>
-            <p className="text-xs text-gray-500 mt-1">
-              January 2025 – March 2025
-            </p>
-            <p className="text-xs text-gray-600 leading-6 mt-3">
-              Developed a student management application to organize
-              student records and simplify information management.
-            </p>
+            {formData?.projects?.map((project) => (
+              <div key={project.id} className="mb-6 break-words">
+                <h3 className="text-sm font-bold">
+                  {project.name}
+                </h3>
 
-            <h3 className="text-sm font-bold mt-6">
-              Personal Portfolio Website
-            </h3>
-            <p className="text-xs text-gray-500 mt-1">
-              April 2025 – May 2025
-            </p>
-            <p className="text-xs text-gray-600 leading-6 mt-3">
-              Created a responsive portfolio website to showcase
-              projects, skills and professional information.
-            </p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {project.technologies}
+                </p>
+
+                <p className="text-xs text-gray-600 leading-6 mt-3 whitespace-pre-wrap">
+                  {project.description}
+                </p>
+
+                {project.projectUrl && (
+                  <p className="text-xs text-gray-500 mt-2 break-all">
+                    {project.projectUrl}
+                  </p>
+                )}
+              </div>
+            ))}
           </section>
 
-        </div>
+
+
+
+          {/* LANGUAGES */}
+          <section className="mb-9">
+            <h2 className="text-sm font-bold tracking-[2px] mb-3">
+              LANGUAGES
+            </h2>
+            <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
+
+            {formData?.languages?.map((language) => (
+              <div key={language.id} className="mb-3">
+                <p className="text-xs font-semibold text-gray-700">
+                  {language.name}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {language.proficiency}
+                </p>
+              </div>
+            ))}
+          </section>
+
+
+
+          {/* AWARDS */}
+          <section className="mb-9">
+            <h2 className="text-sm font-bold tracking-[2px] mb-3">
+              AWARDS
+            </h2>
+            <div className="w-10 h-[3px] bg-[#6D9691] mb-4"></div>
+
+            {formData?.awards?.map((award) => (
+              <div key={award.id} className="mb-4 break-words">
+                <h3 className="text-sm font-bold">
+                  {award.name}
+                </h3>
+                <p className="text-xs text-gray-500 mt-1">
+                  {award.issuingOrganisation}
+                </p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {award.date}
+                </p>
+                <p className="text-xs text-gray-600 leading-5 mt-2 whitespace-pre-wrap">
+                  {award.description}
+                </p>
+              </div>
+            ))}
+          </section>
+
+        </div> 
       </div>
     </div>
   );
