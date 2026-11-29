@@ -1628,7 +1628,7 @@ function CVBuilder() {
         {/* MODERN TEMPLATES */}
         {selectedTemplate === "ModernTemplate1" && (
           <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.80] mt-8">
+            <div className="origin-top scale-[0.70] mt-8">
               <ModernTemplate1
                 formData={{
                   fullName,
@@ -1653,7 +1653,7 @@ function CVBuilder() {
 
         {selectedTemplate === "ModernTemplate2" && (
           <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.80] mt-8">
+            <div className="origin-top scale-[0.70] mt-8">
               <ModernTemplate2
                 formData={{
                   fullName,
@@ -1679,7 +1679,7 @@ function CVBuilder() {
 
         {selectedTemplate === "ModernTemplate3" && (
           <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.80] mt-8">
+            <div className="origin-top scale-[0.70] mt-8">
               <ModernTemplate3
                 formData={{
                   fullName,
@@ -1708,7 +1708,7 @@ function CVBuilder() {
         {/* PROFESSIONAL TEMPLATES */}
         {selectedTemplate === "ProfessionalTemplate1" && (
           <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.80] mt-8">
+            <div className="origin-top scale-[0.70] mt-8">
               <ProfessionalTemplate1
                 formData={{
                   fullName,
@@ -1734,7 +1734,7 @@ function CVBuilder() {
 
         {selectedTemplate === "ProfessionalTemplate2" && (
           <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.80] mt-8">
+            <div className="origin-top scale-[0.70] mt-8">
               <ProfessionalTemplate2
                 formData={{
                   fullName,
