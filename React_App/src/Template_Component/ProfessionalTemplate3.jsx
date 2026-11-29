@@ -1,6 +1,6 @@
 const ProfessionalTemplate3 = ({ formData }) => {
   return (
-    <div className="bg-[#c5c3dc] p-10 min-h-screen">
+    <div className="bg-[#c5c3dc] p-10 min-h-screen shadow-2xl">
       <div className="bg-white w-[800px] min-h-[1100px] mx-auto">
         <div className="grid grid-cols-[1.2fr_0.8fr] min-h-[1100px]">
 

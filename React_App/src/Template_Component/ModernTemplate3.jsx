@@ -1,6 +1,6 @@
 function ModernTemplate3({ formData }) {
   return (
-    <div className="bg-white text-gray-900 w-[794px] min-h-[1123px]">
+    <div className="bg-white text-gray-900 w-[794px] min-h-[1123px] shadow-2xlgit">
 
       {/* HEADER */}
       <header>

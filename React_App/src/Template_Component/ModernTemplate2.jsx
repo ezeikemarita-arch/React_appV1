@@ -1,6 +1,6 @@
 function ModernTemplate2({ formData }) {
   return (
-    <div className="bg-white text-gray-900 w-[794px] min-h-[1123px] grid grid-cols-[200px_1fr]">
+    <div className="bg-white text-gray-900 w-[794px] min-h-[1123px] shadow-2xl grid grid-cols-[200px_1fr]">
 
       {/* LEFT SIDEBAR */}
       <aside className="bg-[#172B3A] text-white px-6 py-8 max-w-full overflow-hidden">

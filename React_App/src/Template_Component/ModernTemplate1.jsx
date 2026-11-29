@@ -1,7 +1,7 @@
 
 function ModernTemplate1({ formData }) {
   return (
-    <div className="bg-white text-slate-900 w-[794px] min-h-[1123px] border border-gray-300 rounded-lg shadow-md">
+    <div className="bg-white text-slate-900 w-[794px] min-h-[1123px] shadow-2xl border border-gray-300 rounded-lg shadow-md">
       
       {/* CV HEADER */}
       <header className="bg-[#080D2B] text-white px-8 py-10">

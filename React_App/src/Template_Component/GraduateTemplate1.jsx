@@ -1,7 +1,7 @@
 
 const GraduateTemplate1 = ({ formData }) => {
   return (
-    <div className="w-[800px] min-h-[1100px] bg-white shadow-xl mx-auto">
+    <div className="w-[800px] min-h-[1100px] bg-white shadow-2xl mx-auto">
       {/* HEADER */}
       <div className="bg-[#172554] px-10 py-10 text-white">
         <h1 className="text-4xl font-bold tracking-wide break-words">
@@ -27,7 +27,7 @@ const GraduateTemplate1 = ({ formData }) => {
       <div className="grid grid-cols-[1.5fr_1fr] min-h-[950px]">
 
         {/* Main Column */}
-        <div className="px-10 py-8">
+        <div className="px-10 py-8 break-words whitespace-normal max-w-full overflow-hidden">
 
           {/* SUMMARY */}
           <div className="mb-9">
@@ -130,7 +130,7 @@ const GraduateTemplate1 = ({ formData }) => {
 
 
         {/* Sidebar */}
-        <div className="bg-slate-50 px-7 py-8">
+        <div className="bg-slate-50 px-7 py-8 break-words whitespace-normal max-w-full overflow-hidden">
           
           {/* EDUCATION */}
           <div className="mb-9">

@@ -215,7 +215,7 @@
 
 function ProfessionalTemplate1(formData) {
   return (
-    <div className="w-[800px] min-h-[1100px] bg-white shadow-xl mx-auto">
+    <div className="w-[800px] min-h-[1100px] bg-white shadow-2xl mx-auto">
       {/* HEADER */}
       <header>
         <div className="px-10 pt-10 pb-6 border-b border-gray-200">
