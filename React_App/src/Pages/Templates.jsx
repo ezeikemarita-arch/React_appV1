@@ -366,9 +366,13 @@ function Templates(){
                         <Link to="/templates">View preview</Link>
                       </button>
 
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">Use Template</Link>
-                      </button>
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "GraduateTemplate1" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -397,9 +401,13 @@ function Templates(){
                         <Link to="/templates">View preview</Link>
                       </button>
 
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">Use Template</Link>
-                      </button>
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "GraduateTemplate2" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -427,9 +435,13 @@ function Templates(){
                         <Link to="/templates">View preview</Link>
                       </button>
 
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">Use Template</Link>
-                      </button>
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "GraduateTemplate3" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
                     </div>
                   </div>
                 </div>

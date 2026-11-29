@@ -1783,6 +1783,89 @@ function CVBuilder() {
             </div>
           </div>
         )}
+
+
+
+
+
+        {/* GRADUATE TEMPLATE */}
+        {selectedTemplate === "GraduateTemplate1" && (
+          <div className="w-full flex justify-center">
+            <div className="origin-top scale-[0.70] mt-8">
+              <GraduateTemplate1
+                formData={{
+                  fullName,
+                  email,
+                  phoneNumber,
+                  location,
+                  linkedIn,
+                  portfolio,
+                  professionalSummary,
+                  skills,
+                  educations,
+                  workExperience,
+                  certifications,
+                  projects,
+                  languages,
+                  awards,
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+
+        {selectedTemplate === "GraduateTemplate2" && (
+          <div className="w-full flex justify-center">
+            <div className="origin-top scale-[0.70] mt-8">
+              <GraduateTemplate2
+                formData={{
+                  fullName,
+                  email,
+                  phoneNumber,
+                  location,
+                  linkedIn,
+                  portfolio,
+                  professionalSummary,
+                  skills,
+                  educations,
+                  workExperience,
+                  certifications,
+                  projects,
+                  languages,
+                  awards,
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+
+
+        {selectedTemplate === "GraduateTemplate3" && (
+          <div className="w-full flex justify-center">
+            <div className="origin-top scale-[0.70] mt-8">
+              <GraduateTemplate3
+                formData={{
+                  fullName,
+                  email,
+                  phoneNumber,
+                  location,
+                  linkedIn,
+                  portfolio,
+                  professionalSummary,
+                  skills,
+                  educations,
+                  workExperience,
+                  certifications,
+                  projects,
+                  languages,
+                  awards,
+                }}
+              />
+            </div>
+          </div>
+        )}
       </section>
     </main>
     
