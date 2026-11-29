@@ -1,21 +1,23 @@
 
-const GraduateTemplate1 = () => {
+const GraduateTemplate1 = ({ formData }) => {
   return (
     <div className="w-[800px] min-h-[1100px] bg-white shadow-xl mx-auto">
       {/* HEADER */}
       <div className="bg-[#172554] px-10 py-10 text-white">
-        <h1 className="text-4xl font-bold tracking-wide">
-          Alex Morgan
+        <h1 className="text-4xl font-bold tracking-wide break-words">
+          {formData?.fullName || "YOUR NAME"}
         </h1>
 
         <p className="text-lg text-blue-200 mt-2">
-          Recent Graduate | Computer Science
+          {formData?.professionalTitle || "Recent Graduate"}
         </p>
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm text-blue-100">
-          <span>alex@email.com</span>
-          <span>+234 800 000 0000</span>
-          <span>Lagos, Nigeria</span>
+          <span>{formData?.email || "your@email.com"}</span>
+          <span>{formData?.phoneNumber || "+234 800 000 0000"}</span>
+          <span>{formData?.location || "Your Location"}</span>
+          {formData?.linkedIn && <span>{formData.linkedIn}</span>}
+          {formData?.portfolio && <span>{formData.portfolio}</span>}
         </div>
       </div>
 
@@ -35,11 +37,9 @@ const GraduateTemplate1 = () => {
 
             <div className="w-12 h-1 bg-blue-500 mb-4"></div>
 
-            <p className="text-sm text-gray-600 leading-7">
-              A motivated and detail-oriented recent graduate with a strong
-              academic foundation and a passion for learning. Eager to apply
-              acquired knowledge, develop practical skills, and contribute
-              positively to a professional team.
+            <p className="text-sm text-gray-600 leading-7 break-words whitespace-pre-wrap">
+              {formData?.professionalSummary ||
+              "Your professional summary will appear here."}
             </p>
           </div>
 
@@ -54,35 +54,33 @@ const GraduateTemplate1 = () => {
 
             <div className="w-12 h-1 bg-blue-500 mb-5"></div>
 
-            <div className="mb-6">
-              <h3 className="text-base font-semibold text-gray-800">
-                Student Management System
-              </h3>
+            {formData?.projects?.length > 0 ? (
+              formData.projects.map((project) => (
+                <div key={project.id} className="mb-6 break-words">
+                  <h3 className="text-base font-semibold text-gray-800">
+                    {project.name}
+                  </h3>
 
-              <p className="text-xs text-gray-500 mt-1">
-                2024
+                  <p className="text-sm text-gray-600 mt-1">
+                    {project.technologies}
+                  </p>
+
+                  <p className="text-sm text-gray-600 leading-7 mt-2 whitespace-pre-wrap">
+                    {project.description}
+                  </p>
+
+                  {project.projectUrl && (
+                    <p className="text-xs text-blue-600 break-all mt-1">
+                      {project.projectUrl}
+                    </p>
+                  )}
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-gray-600">
+                Projects will appear here.
               </p>
-
-              <p className="text-sm text-gray-600 leading-7 mt-2">
-                Developed a system to manage student records, academic
-                information, and administrative activities.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-base font-semibold text-gray-800">
-                Personal Portfolio Website
-              </h3>
-
-              <p className="text-xs text-gray-500 mt-1">
-                2023
-              </p>
-
-              <p className="text-sm text-gray-600 leading-7 mt-2">
-                Designed a responsive portfolio website to showcase
-                personal projects, skills, and academic achievements.
-              </p>
-            </div>
+            )}
           </div>
 
 
@@ -96,21 +94,32 @@ const GraduateTemplate1 = () => {
 
             <div className="w-12 h-1 bg-blue-500 mb-5"></div>
 
-            <div>
-              <h3 className="text-base font-semibold text-gray-800">
-                Administrative Intern
-              </h3>
+            {formData?.workExperience?.length > 0 ? (
+              formData.workExperience.map((job) => (
+                <div key={job.id} className="mb-6 break-words">
+                  <h3 className="text-base font-semibold text-gray-800">
+                    {job.jobTitle}
+                  </h3>
 
-              <p className="text-xs text-gray-500 mt-1">
-                ABC Solutions | June 2024 – August 2024
+                  <p className="text-xs text-gray-500 mt-1">
+                    {job.company} | {job.startDate} – {job.endDate}
+                  </p>
+
+                  <p className="text-xs text-gray-500 mt-1">
+                    {job.employmentType}
+                    {job.location && ` | ${job.location}`}
+                  </p>
+
+                  <p className="text-sm text-gray-600 leading-7 mt-3 whitespace-pre-wrap">
+                    {job.description}
+                  </p>
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-gray-600">
+                Work experience will appear here.
               </p>
-
-              <ul className="text-sm text-gray-600 leading-7 mt-3 list-disc pl-5">
-                <li>Assisted with daily administrative tasks and documentation.</li>
-                <li>Organized records and supported team activities.</li>
-                <li>Collaborated with staff to complete assigned projects.</li>
-              </ul>
-            </div>
+            )}
           </div>
         </div>
 
@@ -131,33 +140,31 @@ const GraduateTemplate1 = () => {
 
             <div className="w-10 h-1 bg-blue-500 mb-5"></div>
 
-            <div className="mb-6">
-              <h3 className="text-sm font-bold text-gray-800">
-                University of Lagos
-              </h3>
+            {formData?.educations?.length > 0 ? (
+              formData.educations.map((education) => (
+                <div key={education.id} className="mb-6 break-words">
+                  <h3 className="text-sm font-bold text-gray-800">
+                    {education.name}
+                  </h3>
 
-              <p className="text-sm text-gray-600 mt-2">
-                B.Sc. Computer Science
+                  <p className="text-sm text-gray-600 mt-2">
+                    {education.qualification}
+                  </p>
+
+                  <p className="text-sm text-gray-600">
+                    {education.fieldOfStudy}
+                  </p>
+
+                  <p className="text-xs text-gray-500 mt-2">
+                    {education.startDate} – {education.graduationDate}
+                  </p>
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-gray-600">
+                Education details will appear here.
               </p>
-
-              <p className="text-xs text-gray-500 mt-2">
-                2021 – 2025
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-bold text-gray-800">
-                Lagos State Secondary School
-              </h3>
-
-              <p className="text-sm text-gray-600 mt-2">
-                Senior Secondary Certificate
-              </p>
-
-              <p className="text-xs text-gray-500 mt-2">
-                2015 – 2021
-              </p>
-            </div>
+            )}
           </div>
 
 
@@ -172,12 +179,15 @@ const GraduateTemplate1 = () => {
             <div className="w-10 h-1 bg-blue-500 mb-5"></div>
 
             <ul className="space-y-3 text-sm text-gray-600">
-              <li>Communication</li>
-              <li>Problem Solving</li>
-              <li>Teamwork</li>
-              <li>Time Management</li>
-              <li>Microsoft Office</li>
-              <li>Critical Thinking</li>
+              {formData?.skills?.length > 0 ? (
+                formData.skills.map((skill, index) => (
+                  <li key={index} className="break-words">
+                    {skill}
+                  </li>
+                ))
+              ) : (
+                <li>Skills will appear here.</li>
+              )}
             </ul>
           </div>
 
@@ -191,25 +201,89 @@ const GraduateTemplate1 = () => {
 
             <div className="w-10 h-1 bg-blue-500 mb-5"></div>
 
-            <div className="mb-5">
-              <h3 className="text-sm font-semibold text-gray-800">
-                Google Digital Skills
-              </h3>
+            {formData?.certifications?.length > 0 ? (
+              formData.certifications.map((cert) => (
+                <div key={cert.id} className="mb-5 break-words">
+                  <h3 className="text-sm font-semibold text-gray-800">
+                    {cert.name}
+                  </h3>
 
-              <p className="text-xs text-gray-500 mt-2">
-                Google | 2024
+                  <p className="text-xs text-gray-500 mt-2">
+                    {cert.organisation} | {cert.issueDate}
+                  </p>
+
+                  {cert.credentialUrl && (
+                    <p className="text-xs text-blue-600 break-all mt-1">
+                      {cert.credentialUrl}
+                    </p>
+                  )}
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-gray-600">
+                Certifications will appear here.
               </p>
-            </div>
+            )}
+          </div>
 
-            <div>
-              <h3 className="text-sm font-semibold text-gray-800">
-                Introduction to Python
-              </h3>
 
-              <p className="text-xs text-gray-500 mt-2">
-                Coursera | 2023
+
+
+          {/* LANGUAGES */}
+          <div className="mb-9">
+            <h2 className="text-lg font-bold text-[#172554] mb-3">
+              LANGUAGES
+            </h2>
+
+            <div className="w-10 h-1 bg-blue-500 mb-5"></div>
+
+            <ul className="space-y-3 text-sm text-gray-600">
+              {formData?.languages?.length > 0 ? (
+                formData.languages.map((language) => (
+                  <li key={language.id} className="break-words">
+                    <span className="font-semibold">{language.name}</span>
+                    {" "}· {language.proficiency}
+                  </li>
+                ))
+              ) : (
+                <li>Languages will appear here.</li>
+              )}
+            </ul>
+          </div>
+
+
+
+
+
+          {/* AWARDS */}
+          <div className="mb-9">
+            <h2 className="text-lg font-bold text-[#172554] mb-3">
+              AWARDS
+            </h2>
+
+            <div className="w-10 h-1 bg-blue-500 mb-5"></div>
+
+            {formData?.awards?.length > 0 ? (
+              formData.awards.map((award) => (
+                <div key={award.id} className="mb-5 break-words">
+                  <h3 className="text-sm font-semibold text-gray-800">
+                    {award.name}
+                  </h3>
+
+                  <p className="text-xs text-gray-500 mt-2">
+                    {award.issuingOrganisation} | {award.date}
+                  </p>
+
+                  <p className="text-sm text-gray-600 leading-6 mt-2 whitespace-pre-wrap">
+                    {award.description}
+                  </p>
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-gray-600">
+                Awards will appear here.
               </p>
-            </div>
+            )}
           </div>
         </div>
 
