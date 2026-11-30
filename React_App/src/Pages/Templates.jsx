@@ -26,6 +26,104 @@ function Templates(){
     searchParams.get("category") || "Modern"
   );
 
+  const [previewTemplate, setPreviewTemplate] = useState(null);
+
+  const sampleFormData = {
+  fullName: "Alex Morgan",
+  email: "alex.morgan@email.com",
+  phoneNumber: "+234 801 234 5678",
+  location: "Lagos, Nigeria",
+  linkedIn: "linkedin.com/in/alexmorgan",
+  portfolio: "alexmorgan.dev",
+
+  professionalSummary:
+  "A motivated and detail-oriented Computer Science graduate with a strong foundation in software development. Passionate about solving problems, learning new technologies and building practical digital solutions.",
+
+  skills: [
+    "Java Programming",
+    "Problem Solving",
+    "Communication",
+    "Team Collaboration",
+    "Time Management",
+    "HTML and CSS",
+  ],
+
+  educations: [
+    {
+      id: 1,
+      name: "University of Lagos",
+      qualification: "B.Sc.",
+      fieldOfStudy: "Computer Science",
+      startDate: "2021",
+      graduationDate: "2025",
+    },
+  ],
+
+  workExperience: [
+    {
+      id: 1,
+      jobTitle: "Junior Software Developer",
+      company: "BrightTech Solutions",
+      employmentType: "Internship",
+      location: "Lagos",
+      startDate: "June 2024",
+      endDate: "December 2024",
+      description:
+        "Assisted with software development, testing and debugging. Collaborated with team members to improve application functionality.",
+    },
+  ],
+
+  certifications: [
+    {
+      id: 1,
+      name: "Java Programming",
+      organisation: "Online Learning Academy",
+      issueDate: "2025",
+      credentialUrl: "",
+    },
+  ],
+
+  projects: [
+    {
+      id: 1,
+      name: "Student Management System",
+      description:
+        "Developed an application to organize student records and simplify academic administration.",
+      technologies: "Java, MySQL",
+      projectUrl: "",
+    },
+  ],
+
+  languages: [
+    {
+      id: 1,
+      name: "English",
+      proficiency: "Fluent",
+    },
+  ],
+
+  awards: [
+    {
+      id: 1,
+      name: "Academic Excellence Award",
+      issuingOrganisation: "University of Lagos",
+      date: "2025",
+      description: "Recognized for outstanding academic performance.",
+    },
+  ],
+
+  voluntaryExperiences: [
+    {
+      id: 1,
+      name: "Community Development Initiative",
+      role: "Volunteer",
+      startDate: "2023",
+      endDate: "2024",
+      description: "Participated in community outreach and educational activities.",
+    },
+  ],
+};
+
   return(
     <>
       <Header/>
@@ -105,8 +203,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full ">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("ModernTemplate1")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -140,8 +241,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("ModernTemplate2")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -174,8 +278,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("ModernTemplate3")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -230,8 +337,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full ">
-                        <Link to="/">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("ProfessionalTemplate1")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -265,8 +375,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("ProfessionalTemplate2")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -299,8 +412,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("ProfessionalTemplate3")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -362,8 +478,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full ">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("GraduateTemplate1")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -397,8 +516,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("GraduateTemplate2")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -431,8 +553,11 @@ function Templates(){
                     
 
                     <div className="flex justify-between mt-4 align-center gap-4">
-                      <button className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full">
-                        <Link to="/templates">View preview</Link>
+                      <button
+                        onClick={() => setPreviewTemplate("GraduateTemplate3")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
                       </button>
 
                       <Link
@@ -451,7 +576,104 @@ function Templates(){
           </div>
         </section>
       </main>
-    
+      
+
+
+      {/* TEMPLATE PREVIEW MODAL */}
+      {previewTemplate && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setPreviewTemplate(null)}
+        >
+          <div
+            className="bg-white w-full max-w-5xl max-h-[90vh] rounded-xl shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+
+            {/* MODAL HEADER */}
+            <div className="flex justify-between items-center px-6 py-4 border-b">
+              <h2 className="text-lg font-bold text-[#1E2F4F]">
+                Template Preview
+              </h2>
+
+              <button
+                onClick={() => setPreviewTemplate(null)}
+                className="text-2xl text-gray-500 hover:text-black"
+              >
+                &times;
+              </button>
+            </div>
+
+
+
+
+            {/* TEMPLATE DISPLAY */}
+            <div className="overflow-auto max-h-[70vh] bg-gray-200 p-6">
+              <div className="flex justify-center min-w-[820px]">
+
+                {previewTemplate === "ModernTemplate1" && (
+                  <ModernTemplate1 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "ModernTemplate2" && (
+                  <ModernTemplate2 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "ModernTemplate3" && (
+                  <ModernTemplate3 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "ProfessionalTemplate1" && (
+                  <ProfessionalTemplate1 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "ProfessionalTemplate2" && (
+                  <ProfessionalTemplate2 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "ProfessionalTemplate3" && (
+                  <ProfessionalTemplate3 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "GraduateTemplate1" && (
+                  <GraduateTemplate1 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "GraduateTemplate2" && (
+                  <GraduateTemplate2 formData={sampleFormData} />
+                )}
+
+                {previewTemplate === "GraduateTemplate3" && (
+                  <GraduateTemplate3 formData={sampleFormData} />
+                )}
+
+              </div>
+            </div>
+
+
+
+            {/* MODAL FOOTER */}
+            <div className="flex justify-end gap-3 p-2 border-t">
+              <button
+                onClick={() => setPreviewTemplate(null)}
+                className="px-5 py-2 rounded-lg border border-gray-300 text-gray-700"
+              >
+                Close
+              </button>
+
+              <Link
+                to="/cv-builder"
+                state={{ selectedTemplate: previewTemplate }}
+                className="px-5 py-2 rounded-lg bg-[#080D2B] hover:bg-[#172B3A] text-white font-semibold"
+              >
+                Use Template
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      )}
+
     </>
   )
 }
