@@ -372,8 +372,8 @@ function CVBuilder() {
     <>
     <Header/>
     
-    <main className='bg-[#F3F4F6] flex justify-between align-start gap-8 px-6 py-5'>
-      <section className='w-full md:w-1/2 bg-white min-h-screen p-6 rounded-xl shadow-md mb-4'>
+    <main className="bg-[#F3F4F6] flex flex-col lg:flex-row justify-between items-start gap-20 md:gap-6 lg:gap-8 px-4 sm:px-6 py-5 w-full min-w-0">
+      <section className="w-full lg:w-1/2 min-w-0 bg-white min-h-screen p-4 sm:p-6 rounded-xl shadow-md mb-4">
         <div className='text-center'>
           <h1 className='text-gray-900 font-bold text-2xl p-3'>Build Your CV</h1>
           <p className='text-gray-600'>Fill in your details to create your professional CV</p>
