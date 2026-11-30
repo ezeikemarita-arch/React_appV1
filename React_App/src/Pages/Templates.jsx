@@ -139,32 +139,43 @@ function Templates(){
 
 
         {/* CATEGORY NAVIGATION */}
-        <section className='py-10 px-6'>
-          <div className='flex align-center justify-center gap-4 flex-wrap py-2 px-4 bg-[#080D2B] border border-gray-500 rounded-full absolute top-[48%] left-[35%]'>
-            <div className=''>
-              <button className={`px-6 py-3 rounded-full font-medium transition-all ${
-                activeCategory === "Modern" ? "bg-blue-600 text-white" : "text-gray-300 hover:text-white"
-              }`}
-              onClick={() => setActiveCategory("Modern")}
+        <section className="py-10 px-4 sm:px-6">
+          <div className="flex justify-center">
+            <div className="flex items-center justify-center flex-wrap gap-2 sm:gap-4 py-2 px-2 sm:px-4 bg-[#080D2B] border border-gray-500 rounded-full max-w-full">
+
+              <button
+                className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium transition-all ${
+                  activeCategory === "Modern"
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-300 hover:text-white"
+                }`}
+                onClick={() => setActiveCategory("Modern")}
               >
-              Modern
+                Modern
               </button>
 
-              <button className={`px-6 py-3 rounded-full font-medium transition-all ${
-                activeCategory === "Professional" ? "bg-blue-600 text-white" : "text-gray-300 hover:text-white"
-              }`}
-              onClick={() => setActiveCategory("Professional")}
+              <button
+                className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium transition-all ${
+                  activeCategory === "Professional"
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-300 hover:text-white"
+                }`}
+                onClick={() => setActiveCategory("Professional")}
               >
                 Professional
               </button>
 
-              <button className={`px-6 py-3 rounded-full font-medium transition-all ${
-                activeCategory === "Graduate" ? "bg-blue-600 text-white" : "text-gray-300 hover:text-white"
-              }`}
-              onClick={() => setActiveCategory("Graduate")}
+              <button
+                className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium transition-all ${
+                  activeCategory === "Graduate"
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-300 hover:text-white"
+                }`}
+                onClick={() => setActiveCategory("Graduate")}
               >
                 Graduate
               </button>
+
             </div>
           </div>
         </section>
@@ -185,12 +196,12 @@ function Templates(){
 
           <div className="px-8 py-9">
             {activeCategory === "Modern" && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-8 gap-10">
 
                 {/* MODERN TEMPLATE 1 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <ModernTemplate1 />
                     </div>
                   </div>
@@ -227,7 +238,7 @@ function Templates(){
                 {/* MODERN TEMPLATE 2 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <ModernTemplate2 />
                     </div>
                   </div>
@@ -264,7 +275,7 @@ function Templates(){
                 {/* MODERN TEMPLATE 3 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <ModernTemplate3 />
                     </div>
                   </div>
@@ -324,7 +335,7 @@ function Templates(){
                 {/* PROFESSIONAL TEMPLATE 1 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <ProfessionalTemplate1 />
                     </div>
                   </div>
@@ -361,7 +372,7 @@ function Templates(){
                 {/* PROFESSIONAL TEMPLATE 2 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <ProfessionalTemplate2 />
                     </div>
                   </div>
@@ -398,7 +409,7 @@ function Templates(){
                 {/* PROFESSIONAL TEMPLATE 3 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <ProfessionalTemplate3 />
                     </div>
                   </div>
@@ -465,7 +476,7 @@ function Templates(){
                 {/* GRADUATE TEMPLATE 1 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <GraduateTemplate1 />
                     </div>
                   </div>
@@ -502,7 +513,7 @@ function Templates(){
                 {/* GRADUATE TEMPLATE 2 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <GraduateTemplate2   />
                     </div>
                   </div>
@@ -539,7 +550,7 @@ function Templates(){
                 {/* GRADUATE TEMPLATE 3 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-0 origin-top-left scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
                       <GraduateTemplate3 />
                     </div>
                   </div>
@@ -586,7 +597,7 @@ function Templates(){
           onClick={() => setPreviewTemplate(null)}
         >
           <div
-            className="bg-white w-full max-w-5xl max-h-[90vh] rounded-xl shadow-2xl overflow-hidden"
+            className="bg-white w-full max-w-5xl h-[95vh] sm:h-auto sm:max-h-[90vh] rounded-xl shadow-2xl overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
 
@@ -608,8 +619,8 @@ function Templates(){
 
 
             {/* TEMPLATE DISPLAY */}
-            <div className="overflow-auto max-h-[70vh] bg-gray-200 p-6">
-              <div className="flex justify-center min-w-[820px]">
+            <div className="flex-1 overflow-auto bg-gray-200 p-3 sm:p-6 sm:max-h-[55vh]" >
+              <div className="w-full min-w-0 flex justify-center">
 
                 {previewTemplate === "ModernTemplate1" && (
                   <ModernTemplate1 formData={sampleFormData} />
