@@ -1,5 +1,5 @@
 import Header from '../Home_Components/Header.jsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation } from "react-router-dom";
 
 import ModernTemplate1 from '../Template_Component/ModernTemplate1.jsx';
@@ -365,9 +365,20 @@ function CVBuilder() {
 
   // Connecting templates to CV-builder
   const locations = useLocation();
-  const selectedTemplate = locations.state?.selectedTemplate;
+
+  const [selectedTemplate, setSelectedTemplate] = useState(
+    locations.state?.selectedTemplate || "ModernTemplate1"
+  );
+
+  useEffect(() => {
+    if (locations.state?.selectedTemplate) {
+      setSelectedTemplate(locations.state.selectedTemplate);
+    }
+  }, [locations.state]);
 
 
+
+  
   return (
     <>
     <Header/>

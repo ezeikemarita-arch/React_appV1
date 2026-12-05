@@ -1,8 +1,20 @@
 import {useState} from "react";
-import {Link} from 'react-router-dom';  //Allows users to navigate between pages without reloading the entire page
+import {Link, useNavigate} from 'react-router-dom';  //Allows users to navigate between pages without reloading the entire page
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const isLoggedIn =
+  localStorage.getItem("careerCraftLoggedIn") === "true";
+
+  const handleLogout = () => {
+    localStorage.removeItem("careerCraftLoggedIn");
+    localStorage.removeItem("careerCraftRememberMe");
+
+    navigate("/login");
+  };
+
 
   return (
     <div className="bg-[#0B102B]">
@@ -26,12 +38,32 @@ function Header() {
         </ul>
 
         <div className="md:flex items-center space-x-4 text-sm mt-8 md:mt-0">
-          <Link to="/" className="hover:text-white border-2 border-blue-600 text-blue-600 font-bold py-2 px-4 rounded text-center block md:inline-block md:border-none md:text-white md:bg-transparent md:hover:text-blue-400">
-            Login
-          </Link>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded block mt-2 md:mt-0">
-            <Link href="/">Get Started</Link>
-          </button>
+
+          {isLoggedIn ? (
+            <button
+              onClick={handleLogout}
+              className="border-2 border-blue-600 text-blue-600 font-bold py-2 px-4 rounded hover:bg-blue-600 hover:text-white transition-all"
+            >
+              Logout
+            </button>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="hover:text-white border-2 border-blue-600 text-blue-600 font-bold py-2 px-4 rounded text-center block md:inline-block md:border-none md:text-white md:bg-transparent md:hover:text-blue-400"
+              >
+                Login
+              </Link>
+
+              <Link
+                to="/signup"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded block mt-2 md:mt-0 text-center"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
+
         </div>
       </nav>
     </header>
