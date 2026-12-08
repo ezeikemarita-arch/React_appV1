@@ -201,7 +201,7 @@ function Templates(){
                 {/* MODERN TEMPLATE 1 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <ModernTemplate1 />
                     </div>
                   </div>
@@ -238,7 +238,7 @@ function Templates(){
                 {/* MODERN TEMPLATE 2 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <ModernTemplate2 />
                     </div>
                   </div>
@@ -275,7 +275,7 @@ function Templates(){
                 {/* MODERN TEMPLATE 3 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <ModernTemplate3 />
                     </div>
                   </div>
@@ -335,7 +335,7 @@ function Templates(){
                 {/* PROFESSIONAL TEMPLATE 1 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <ProfessionalTemplate1 />
                     </div>
                   </div>
@@ -372,7 +372,7 @@ function Templates(){
                 {/* PROFESSIONAL TEMPLATE 2 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <ProfessionalTemplate2 />
                     </div>
                   </div>
@@ -409,7 +409,7 @@ function Templates(){
                 {/* PROFESSIONAL TEMPLATE 3 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <ProfessionalTemplate3 />
                     </div>
                   </div>
@@ -476,7 +476,7 @@ function Templates(){
                 {/* GRADUATE TEMPLATE 1 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <GraduateTemplate1 />
                     </div>
                   </div>
@@ -513,7 +513,7 @@ function Templates(){
                 {/* GRADUATE TEMPLATE 2 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <GraduateTemplate2   />
                     </div>
                   </div>
@@ -550,7 +550,7 @@ function Templates(){
                 {/* GRADUATE TEMPLATE 3 */}
                 <div className="bg-gray-100 rounded-xl shadow-md p-4">
                   <div className="relative h-[500px] overflow-hidden">
-                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.5]">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
                       <GraduateTemplate3 />
                     </div>
                   </div>

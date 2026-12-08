@@ -349,6 +349,7 @@ function CVBuilder() {
   //LIVE PREVIEW
   //State for full name
   const [fullName, setFullName] = useState("");
+  const [professionalTitle, setProfessionalTitle] = useState("");
   const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState(""); 
   const [location, setLocation] = useState("");
@@ -378,7 +379,12 @@ function CVBuilder() {
 
 
 
+  const handleDownload = () => {
+    window.print();
+  };
   
+
+
   return (
     <>
     <Header/>
@@ -429,6 +435,7 @@ function CVBuilder() {
               </div>
            
 
+
               <div>
                 <label htmlFor="email" className='font-medium'>Email Address: </label>
                 <input 
@@ -470,6 +477,21 @@ function CVBuilder() {
               </div>
             </div>
             
+
+            {/* Professional Title */}
+            <div className="mt-3">
+              <label htmlFor="professionalTitle" className="font-medium">
+                Professional Title:
+              </label>
+              <input
+                type="text"
+                id="professionalTitle"
+                placeholder="e.g. Frontend Developer"
+                value={professionalTitle}
+                onChange={(e) => setProfessionalTitle(e.target.value)}
+                className="border-2 px-2 py-2 block rounded-lg w-full"
+              />
+            </div>
 
 
 
@@ -1643,6 +1665,7 @@ function CVBuilder() {
               <ModernTemplate1
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1668,6 +1691,7 @@ function CVBuilder() {
               <ModernTemplate2
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1675,7 +1699,7 @@ function CVBuilder() {
                   portfolio,
                   professionalSummary,
                   skills,
-                  educations,
+                  educations, 
                   workExperience,
                   certifications,
                   projects,
@@ -1694,6 +1718,7 @@ function CVBuilder() {
               <ModernTemplate3
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1723,6 +1748,7 @@ function CVBuilder() {
               <ProfessionalTemplate1
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1749,6 +1775,7 @@ function CVBuilder() {
               <ProfessionalTemplate2
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1776,6 +1803,7 @@ function CVBuilder() {
               <ProfessionalTemplate3
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1806,6 +1834,7 @@ function CVBuilder() {
               <GraduateTemplate1
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1832,6 +1861,7 @@ function CVBuilder() {
               <GraduateTemplate2
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1859,6 +1889,7 @@ function CVBuilder() {
               <GraduateTemplate3
                 formData={{
                   fullName,
+                  professionalTitle,
                   email,
                   phoneNumber,
                   location,
@@ -1877,6 +1908,15 @@ function CVBuilder() {
             </div>
           </div>
         )}
+
+
+        <button
+          type="button"
+          onClick={handleDownload}
+          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg"
+        >
+          Download PDF
+        </button>
       </section>
     </main>
     

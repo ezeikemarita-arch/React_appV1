@@ -13,17 +13,21 @@ function ModernTemplate1({ formData }) {
           {formData.jobTitle || "Professional Applicant"}
         </p>
 
-        <div className="flex flex-wrap gap-x-5 gap-y-2 mt-7 text-xs text-gray-300">
+        {/* <div className="flex flex-wrap gap-x-5 gap-y-2 mt-7 text-xs text-gray-300">
           {formData.email && <span>{formData.email}</span>}
           {formData.phoneNumber && <span>{formData.phoneNumber}</span>}
           {formData.location && <span>{formData.location}</span>}
         </div>
 
+        
         <div className="flex flex-wrap gap-5 mt-3 text-xs text-blue-300">
           {formData.linkedIn && <span>{formData.linkedIn}</span>}
           {formData.portfolio && <span>{formData.portfolio}</span>}
-        </div>
+        </div> */}
       </div>
+
+
+
 
       {/* LETTER BODY */}
       <div className="px-10 py-10">

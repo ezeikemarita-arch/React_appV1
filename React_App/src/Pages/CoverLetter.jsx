@@ -463,7 +463,7 @@ function CoverLetterPage() {
           <div className="overflow-auto bg-gray-300 p-3 sm:p-5 rounded-xl">
             <div
               id="cover-letter-preview"
-              className="mx-auto w-full max-w-[794px] shadow-lg"
+              className="mx-auto w-full max-w-[794px] shadow-lg "
             >
               {selectedTemplate === "ModernTemplate1" && (
                 <ModernTemplate1 formData={formData} />

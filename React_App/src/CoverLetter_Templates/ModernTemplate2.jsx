@@ -12,7 +12,7 @@ function ModernTemplate2({ formData }) {
         </h1>
 
         <p className="text-xs text-blue-300 mt-3 uppercase tracking-wider">
-          {formData.jobTitle || "Applicant"}
+          {formData.professionalTitle || "Professional Title"}
         </p>
 
         <div className="mt-12">
