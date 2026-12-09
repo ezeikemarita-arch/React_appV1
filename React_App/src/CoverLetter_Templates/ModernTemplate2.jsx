@@ -11,10 +11,6 @@ function ModernTemplate2({ formData }) {
           {formData.fullName || "Your Full Name"}
         </h1>
 
-        <p className="text-xs text-blue-300 mt-3 uppercase tracking-wider">
-          {formData.professionalTitle || "Professional Title"}
-        </p>
-
         <div className="mt-12">
           <h2 className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-5">
             Contact

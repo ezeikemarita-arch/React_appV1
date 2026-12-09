@@ -85,15 +85,16 @@ function CoverLetterPage() {
   };
 
 
+  const [isTemplateOpen, setIsTemplateOpen] = useState(false);
 
   return (
     <>
     <Header/>
 
-    <main className="bg-[#F3F4F6] min-h-screen px-4 sm:px-6 py-6">
+    <main className="bg-[#F3F4F6] min-h-screen px-4 sm:px-6 py-6 mt-15">
 
       {/* PAGE HEADER */}
-      <div className="max-w-7xl mx-auto mb-6">
+      <div className="max-w-7xl mx-auto mb-6 ">
         <h1 className="text-2xl sm:text-3xl font-bold text-[#080D2B]">
           Cover Letter Builder
         </h1>
@@ -104,7 +105,7 @@ function CoverLetterPage() {
       </div>
 
       {/* MAIN CONTENT */}
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start gap-6">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-start md:gap-6 gap-20">
 
         {/* FORM SECTION */}
         <section className="w-full lg:w-1/2 min-w-0 bg-white p-4 sm:p-6 rounded-xl shadow-md">
@@ -458,6 +459,8 @@ function CoverLetterPage() {
           </div>
 
           
+
+
          
           {/* LETTER PREVIEW */}
           <div className="overflow-auto bg-gray-300 p-3 sm:p-5 rounded-xl">

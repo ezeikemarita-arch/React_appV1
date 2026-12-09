@@ -3,7 +3,7 @@ function ModernTemplate2({ formData }) {
     <div className="bg-white text-gray-900 w-[794px] min-h-[1123px] shadow-2xl grid grid-cols-[200px_1fr]">
 
       {/* LEFT SIDEBAR */}
-      <aside className="bg-[#172B3A] text-white px-6 py-8 max-w-full overflow-hidden">
+      <aside className="bg-[#172B3A] text-white px-6 py-8 max-w-full overflow-hidden break-words">
 
         {/* PROFILE IMAGE */}
         <div className="w-28 h-28 border-4 border bg-slate-200 mb-6">
@@ -17,13 +17,11 @@ function ModernTemplate2({ formData }) {
           </h2>
 
           <div className="space-y-3 text-xs text-gray-300">
-            {formData?.email}
-
-            {formData?.phoneNumber || "+234 800 000 0000"}
-
-            {formData?.location || "Lagos, Nigeria"}
-
-            {formData?.linkedIn || "Linkedin Profile"} / {formData?.portfolio || "Portfolio URL"}
+            <p>{formData?.email || "your@email.com"}</p>
+            <p>{formData?.phoneNumber || "+234 800 000 0000"}</p>
+            <p>{formData?.location || "Your Location"}</p>
+            <p>{formData?.linkedIn || "LinkedIn profile"}</p>
+            <p>{formData?.portfolio || "Portfolio website"}</p>
           </div>
         </section>
 
@@ -91,9 +89,7 @@ function ModernTemplate2({ formData }) {
             {formData?.fullName || "Your Name"}
           </h1>
 
-          <p className="text-sm uppercase tracking-[3px] text-gray-500 mt-4">
-            Professional Title
-          </p>
+          {formData?.professionalTitle || "Professional Title"}
 
           <div className="w-16 h-[2px] bg-[#172B3A] mt-6"></div>
         </header>

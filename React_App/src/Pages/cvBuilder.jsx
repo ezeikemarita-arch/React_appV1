@@ -1,6 +1,7 @@
 import Header from '../Home_Components/Header.jsx';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from "react-router-dom";
+import { useReactToPrint } from "react-to-print";
 
 import ModernTemplate1 from '../Template_Component/ModernTemplate1.jsx';
 import ModernTemplate2 from '../Template_Component/ModernTemplate2.jsx';
@@ -306,6 +307,19 @@ function CVBuilder() {
 
 
 
+
+  // Print functionality
+  const cvRef = useRef(null);
+
+  const handlePrint = useReactToPrint({
+    contentRef: cvRef,
+    documentTitle: "My CV",
+  });
+
+
+
+
+
   //SUBMIT VALIDATION
   const handleSubmit = () => {
   const errors = [];
@@ -332,16 +346,17 @@ function CVBuilder() {
 
   setFormErrors(errors);
 
-  if (errors.length > 0) {
-    return;
-  }
+ if (errors.length > 0) {
+  return false;
+ }
 
   document.getElementById("cv-preview")?.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
-};
 
+  return true;  
+};
 
 
 
@@ -380,7 +395,13 @@ function CVBuilder() {
 
 
   const handleDownload = () => {
-    window.print();
+    const isValid = handleSubmit();
+
+    if (!isValid) {
+      return;
+    }
+
+    handlePrint();
   };
   
 
@@ -389,8 +410,9 @@ function CVBuilder() {
     <>
     <Header/>
     
-    <main className="bg-[#F3F4F6] flex flex-col lg:flex-row justify-between items-start gap-20 md:gap-6 lg:gap-8 px-4 sm:px-6 py-5 w-full min-w-0">
-      <section className="w-full lg:w-1/2 min-w-0 bg-white min-h-screen p-4 sm:p-6 rounded-xl shadow-md mb-4">
+    <main className="bg-[#F3F4F6] flex flex-col lg:flex-row justify-between items-start gap-20 md:gap-6 lg:gap-8 px-4 sm:px-6 py-5 w-full min-w-0 mt-18">
+      {/* FORM SECTION */}
+      <section className="cv-form-section w-full lg:w-1/2 min-w-0 bg-white min-h-screen p-4 sm:p-6 rounded-xl shadow-md mb-4">
         <div className='text-center'>
           <h1 className='text-gray-900 font-bold text-2xl p-3'>Build Your CV</h1>
           <p className='text-gray-600'>Fill in your details to create your professional CV</p>
@@ -563,8 +585,6 @@ function CVBuilder() {
           value={professionalSummary}
           onChange={(e) => setProfessionalSummary(e.target.value)}
           className='border-2 w-full min-h-32 p-2 mt-2 rounded-lg'></textarea>
-          <p className='text-right font-bold'>(0/500)</p>
-          {/* live character counter. REMMEMBER */}
         </div>
 
 
@@ -834,7 +854,6 @@ function CVBuilder() {
                     );
                   }} 
                   className='border-2 w-full min-h-32 p-2 mt-2 rounded-lg'></textarea>
-                  <p className='text-right font-bold'>(0/1000)</p>
                   {/* live character counter. REMMEMBER */}
                 </div>
 
@@ -1054,7 +1073,6 @@ function CVBuilder() {
                   );
                 }} 
                 className='border-2 w-full min-h-32 p-2 mt-2 rounded-lg'></textarea>
-                <p className='text-right font-bold'>(0/1000)</p>
               </div>
 
               <div>
@@ -1244,7 +1262,6 @@ function CVBuilder() {
                   );
                 }} 
                 className='border-2 w-full min-h-32 p-2 mt-2 rounded-lg'></textarea>
-                <p className='text-right font-bold'>(0/1000)</p>
               </div>
 
               <div className='grid grid-cols-1 md:grid-cols-2'>
@@ -1384,7 +1401,6 @@ function CVBuilder() {
                   );
                 }} 
                 className='border-2 w-full min-h-32 p-2 mt-2 rounded-lg'></textarea>
-                <p className='text-right font-bold'>(0/1000)</p>
               </div>
 
               <div className='grid grid-cols-1 md:grid-cols-2'>
@@ -1454,7 +1470,7 @@ function CVBuilder() {
           </div>
         )}
 
-        <div className='flex gap-4 align-center mt-10'>
+        {/* <div className='flex gap-4 align-center mt-10'>
           <button
           type="button"
           onClick={handleSubmit}
@@ -1470,7 +1486,7 @@ function CVBuilder() {
           >
           Submit CV
         </button>
-        </div>
+        </div> */}
         
       </section>
 
@@ -1644,7 +1660,8 @@ function CVBuilder() {
       {/* LIVE PREVIEW SECTION */}
       <section
         id="cv-preview"
-        className="w-full md:w-1/2 bg-white p-6 rounded-xl shadow-md sticky top-6 self-start max-h-[calc(100vh-3rem)] overflow-y-auto">
+        className="w-full md:w-1/2 bg-white p-6 rounded-xl shadow-md sticky top-6 self-start max-h-[calc(100vh-3rem)] overflow-y-auto cv-preview-section"
+        >
 
         <div className="text-center">
           <h1 className="text-gray-900 font-bold text-2xl p-3">
@@ -1656,260 +1673,262 @@ function CVBuilder() {
         </div>
 
 
-
-
-        {/* MODERN TEMPLATES */}
-        {selectedTemplate === "ModernTemplate1" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <ModernTemplate1
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                }}
-              />
+        <div ref={cvRef}>
+          {/* MODERN TEMPLATES */}
+          {selectedTemplate === "ModernTemplate1" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ModernTemplate1
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
 
-        {selectedTemplate === "ModernTemplate2" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <ModernTemplate2
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations, 
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                  awards,
-                }}
-              />
+          {selectedTemplate === "ModernTemplate2" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ModernTemplate2
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations, 
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
 
-        {selectedTemplate === "ModernTemplate3" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <ModernTemplate3
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                  awards,
-                }}
-              />
+          {selectedTemplate === "ModernTemplate3" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ModernTemplate3
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
 
-        
+          
 
-        {/* PROFESSIONAL TEMPLATES */}
-        {selectedTemplate === "ProfessionalTemplate1" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <ProfessionalTemplate1
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                }}
-              />
+          {/* PROFESSIONAL TEMPLATES */}
+          {selectedTemplate === "ProfessionalTemplate1" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ProfessionalTemplate1
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
-        
+          )}
+          
 
 
-        {selectedTemplate === "ProfessionalTemplate2" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <ProfessionalTemplate2
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages, 
-                  awards,
-                }}
-              />
+          {selectedTemplate === "ProfessionalTemplate2" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ProfessionalTemplate2
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages, 
+                    awards,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
 
 
-        {selectedTemplate === "ProfessionalTemplate3" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <ProfessionalTemplate3
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                  awards,
-                }}
-              />
+          {selectedTemplate === "ProfessionalTemplate3" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ProfessionalTemplate3
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
 
 
 
 
-        {/* GRADUATE TEMPLATE */}
-        {selectedTemplate === "GraduateTemplate1" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <GraduateTemplate1
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                  awards,
-                }}
-              />
+          {/* GRADUATE TEMPLATE */}
+          {selectedTemplate === "GraduateTemplate1" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <GraduateTemplate1
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
 
-        {selectedTemplate === "GraduateTemplate2" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <GraduateTemplate2
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                  awards,
-                }}
-              />
+          {selectedTemplate === "GraduateTemplate2" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <GraduateTemplate2
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
 
 
-        {selectedTemplate === "GraduateTemplate3" && (
-          <div className="w-full flex justify-center">
-            <div className="origin-top scale-[0.70] mt-8">
-              <GraduateTemplate3
-                formData={{
-                  fullName,
-                  professionalTitle,
-                  email,
-                  phoneNumber,
-                  location,
-                  linkedIn,
-                  portfolio,
-                  professionalSummary,
-                  skills,
-                  educations,
-                  workExperience,
-                  certifications,
-                  projects,
-                  languages,
-                  awards,
-                }}
-              />
+          {selectedTemplate === "GraduateTemplate3" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <GraduateTemplate3
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
 
+
+        {/* Download Button */}
         <button
           type="button"
           onClick={handleDownload}

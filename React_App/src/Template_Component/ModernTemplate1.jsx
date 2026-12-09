@@ -18,23 +18,18 @@ function ModernTemplate1({ formData }) {
             </h1>
 
             <p className="text-lg text-purple-300 mt-2">
-              Your Professional Title
+              {formData?.professionalTitle || "Professional Title"}
             </p>
           </div>
         </div>
 
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-300">
-
-          {formData?.email || "yourname@gmail.com"}
-
-          {formData?.phoneNumber || "+234 800 000 0000"}
-
-          {formData?.location || "Lagos, Nigeria"}
-
-          {formData?.linkedIn || "Linkedin Profile"}
-
-          <p>{formData?.portfolio || "Portfolio URL"}</p>
+          <span>{formData?.email || "hello@example.com"}</span>
+          <span>{formData?.phoneNumber || "+234 800 000 0000"}</span>
+          <span>{formData?.location || "Lagos, Nigeria"}</span>
+          <span>{formData?.linkedIn || "linkedin.com/in/yourname"}</span>
+          <span>{formData?.portfolio || "Portfolio URL"}</span>
 
         </div>
       </header>

@@ -24,11 +24,11 @@ const GraduateTemplate2 = ({ formData }) => {
 
       {/* CONTACT */}
       <div className="flex flex-wrap gap-x-7 gap-y-2 py-5 border-b border-gray-300 text-xs text-gray-600">
-        {formData?.email || "Email address"}
-        {formData?.phoneNumber || "Phone number"}
-        {formData?.location || "Location"}
-        {formData?.linkedIn}
-        {formData?.portfolio}folio.com
+        <span>{formData?.email || "Email address"}</span>
+        <span>{formData?.phoneNumber || "Phone number"}</span>
+        <span>{formData?.location || "Location"}</span>
+        <span>{formData?.linkedIn || "LinkedIn"}</span>
+        <span>{formData?.portfolio || "Portfolio"}folio.com</span>
       </div>
 
 

@@ -128,8 +128,7 @@ function Templates(){
     <>
       <Header/>
 
-
-      <main>
+      <main className='mt-15'>
         {/* HERO SECTION */}
         <section className='bg-[#080D2B] text-white text-center py-20 px-6 relative'>
           <h1 className='text-4xl md:text-5xl font-bold mb-4'>Choose Your <span className='bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#A855F7] bg-clip-text text-transparent'>CV Template</span></h1>
@@ -208,10 +207,11 @@ function Templates(){
 
                   <div>
                     <div>
-                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2">Midnight Elegance</h3>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
                       <p className='text-sm text-gray-500'></p>
                     </div>
                     
+
 
                     <div className="flex justify-between mt-4 align-center gap-4">
                       <button
@@ -246,7 +246,7 @@ function Templates(){
 
                   <div>
                     <div>
-                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2">Classic Minimal</h3>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
                       <p className='text-sm text-gray-500'></p>
                     </div>
                     
@@ -283,7 +283,7 @@ function Templates(){
                   
                   <div>
                     <div>
-                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2">Sage Elegance</h3>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
                       <p className='text-sm text-gray-500'></p>
                     </div>
                     
@@ -593,11 +593,11 @@ function Templates(){
       {/* TEMPLATE PREVIEW MODAL */}
       {previewTemplate && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
           onClick={() => setPreviewTemplate(null)}
         >
           <div
-            className="bg-white w-full max-w-5xl h-[95vh] sm:h-auto sm:max-h-[90vh] rounded-xl shadow-2xl overflow-hidden flex flex-col"
+            className="bg-white w-full max-w-5xl h-[95dvh] sm:h-auto sm:max-h-[90dvh] min-w-0 rounded-xl shadow-2xl overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
 
@@ -620,7 +620,7 @@ function Templates(){
 
             {/* TEMPLATE DISPLAY */}
             <div className="flex-1 overflow-auto bg-gray-200 p-3 sm:p-6 sm:max-h-[55vh]" >
-              <div className="w-full min-w-0 flex justify-center">
+              <div className="w-full min-w-0 flex justify-center [zoom:0.42] sm:[zoom:0.60] md:[zoom:0.75] lg:[zoom:0.90]">
 
                 {previewTemplate === "ModernTemplate1" && (
                   <ModernTemplate1 formData={sampleFormData} />
