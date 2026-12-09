@@ -6,10 +6,16 @@ import { useReactToPrint } from "react-to-print";
 import ModernTemplate1 from '../Template_Component/ModernTemplate1.jsx';
 import ModernTemplate2 from '../Template_Component/ModernTemplate2.jsx';
 import ModernTemplate3 from '../Template_Component/ModernTemplate3.jsx';
+import ModernTemplate4 from "../Template_Component/ModernTemplate4";
+import ModernTemplate5 from "../Template_Component/ModernTemplate5";
+import ModernTemplate6 from "../Template_Component/ModernTemplate6";
 
 import ProfessionalTemplate1 from '../Template_Component/ProfessionalTemplate1.jsx';
 import ProfessionalTemplate2 from '../Template_Component/ProfessionalTemplate2.jsx';
 import ProfessionalTemplate3 from '../Template_Component/ProfessionalTemplate3.jsx';
+import ProfessionalTemplate4 from '../Template_Component/ProfessionalTemplate4.jsx';
+import ProfessionalTemplate5 from '../Template_Component/ProfessionalTemplate5.jsx';
+import ProfessionalTemplate6 from '../Template_Component/ProfessionalTemplate6.jsx';
 
 import GraduateTemplate1 from '../Template_Component/GraduateTemplate1.jsx';
 import GraduateTemplate2 from '../Template_Component/GraduateTemplate2.jsx';
@@ -1755,7 +1761,94 @@ function CVBuilder() {
           )}
 
 
-          
+          {selectedTemplate === "ModernTemplate4" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ModernTemplate4
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+
+
+
+          {selectedTemplate === "ModernTemplate5" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ModernTemplate5
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+
+
+
+          {selectedTemplate === "ModernTemplate6" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ModernTemplate6
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+
+
+
+
+
 
           {/* PROFESSIONAL TEMPLATES */}
           {selectedTemplate === "ProfessionalTemplate1" && (
@@ -1840,7 +1933,87 @@ function CVBuilder() {
           )}
 
 
+          {selectedTemplate === "ProfessionalTemplate4" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ProfessionalTemplate4
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
+            </div>
+          )}
 
+
+
+          {selectedTemplate === "ProfessionalTemplate5" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ProfessionalTemplate5
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+
+
+          {selectedTemplate === "ProfessionalTemplate6" && (
+            <div className="w-full flex justify-center">
+              <div className="origin-top scale-[0.60] mt-8">
+                <ProfessionalTemplate6
+                  formData={{
+                    fullName,
+                    professionalTitle,
+                    email,
+                    phoneNumber,
+                    location,
+                    linkedIn,
+                    portfolio,
+                    professionalSummary,
+                    skills,
+                    educations,
+                    workExperience,
+                    certifications,
+                    projects,
+                    languages,
+                    awards,
+                  }}
+                />
+              </div>
+            </div>
+          )}
 
 
           {/* GRADUATE TEMPLATE */}

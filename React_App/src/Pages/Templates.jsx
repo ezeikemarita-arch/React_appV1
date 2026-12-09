@@ -3,12 +3,18 @@ import Header from '../Home_Components/Header';
 import ModernTemplate1 from '../Template_Component/ModernTemplate1';
 import ModernTemplate2 from '../Template_Component/ModernTemplate2';
 import ModernTemplate3 from '../Template_Component/ModernTemplate3';
+import ModernTemplate4 from '../Template_Component/ModernTemplate4';
+import ModernTemplate5 from '../Template_Component/ModernTemplate5';
+import ModernTemplate6 from '../Template_Component/ModernTemplate6';
 
 import { Link, useSearchParams} from 'react-router-dom';
 
 import ProfessionalTemplate1 from '../Template_Component/ProfessionalTemplate1';
 import ProfessionalTemplate2 from '../Template_Component/ProfessionalTemplate2';
 import ProfessionalTemplate3 from '../Template_Component/ProfessionalTemplate3';
+import ProfessionalTemplate4 from '../Template_Component/ProfessionalTemplate4';
+import ProfessionalTemplate5 from '../Template_Component/ProfessionalTemplate5';
+import ProfessionalTemplate6 from '../Template_Component/ProfessionalTemplate6';
 
 import GraduateTemplate1 from '../Template_Component/GraduateTemplate1';
 import GraduateTemplate2 from '../Template_Component/GraduateTemplate2';
@@ -307,6 +313,254 @@ function Templates(){
                   </div>
                 </div>
 
+
+
+                {/* MODERN TEMPLATE 4 */}
+                <div className="bg-gray-100 rounded-xl shadow-md p-4">
+                  <div className="relative h-[500px] overflow-hidden">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
+                      <ModernTemplate4 />
+                    </div>
+                  </div>
+
+                  
+                  <div>
+                    <div>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
+                      <p className='text-sm text-gray-500'></p>
+                    </div>
+                    
+
+                    <div className="flex justify-between mt-4 align-center gap-4">
+                      <button
+                        onClick={() => setPreviewTemplate("ModernTemplate4")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
+                      </button>
+
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ModernTemplate4" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+
+
+
+                {/* MODERN TEMPLATE 5 */}
+                <div className="bg-gray-100 rounded-xl shadow-md p-4">
+                  <div className="relative h-[500px] overflow-hidden">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
+                      <ModernTemplate5
+                        formData={{
+                          fullName: "Alex Johnson",
+                          professionalTitle: "Software Developer",
+                          email: "alexjohnson@email.com",
+                          phoneNumber: "+234 801 234 5678",
+                          location: "Lagos, Nigeria",
+                          linkedIn: "linkedin.com/in/alexjohnson",
+                          portfolio: "alexjohnson.dev",
+                          professionalSummary:
+                            "Creative and detail-oriented software developer with experience building responsive web applications and solving technical problems.",
+                          skills: [
+                            "React.js",
+                            "JavaScript",
+                            "HTML & CSS",
+                            "Tailwind CSS",
+                            "Problem Solving",
+                          ],
+                          educations: [
+                            {
+                              id: 1,
+                              qualification: "B.Sc. Computer Science",
+                              name: "University of Lagos",
+                              fieldOfStudy: "Computer Science",
+                              startDate: "2022",
+                              graduationDate: "2026",
+                            },
+                          ],
+                          workExperience: [
+                            {
+                              id: 1,
+                              jobTitle: "Frontend Developer",
+                              company: "Tech Solutions",
+                              employmentType: "Full-time",
+                              location: "Lagos",
+                              startDate: "2024",
+                              endDate: "Present",
+                              description:
+                                "Developed responsive websites and improved user experiences using React and Tailwind CSS.",
+                            },
+                          ],
+                          certifications: [
+                            {
+                              id: 1,
+                              name: "React Development",
+                              organisation: "Online Academy",
+                              issueDate: "2025",
+                              credentialUrl: "example.com/certificate",
+                            },
+                          ],
+                          projects: [
+                            {
+                              id: 1,
+                              name: "Portfolio Website",
+                              description: "Designed and developed a personal portfolio website.",
+                              technologies: "React, Tailwind CSS",
+                              projectUrl: "alexjohnson.dev",
+                            },
+                          ],
+                          languages: [
+                            {
+                              id: 1,
+                              name: "English",
+                              proficiency: "Fluent",
+                            },
+                          ],
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  
+                  <div>
+                    <div>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
+                      <p className='text-sm text-gray-500'></p>
+                    </div>
+                    
+
+                    <div className="flex justify-between mt-4 align-center gap-4">
+                      <button
+                        onClick={() => setPreviewTemplate("ModernTemplate5")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
+                      </button>
+
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ModernTemplate5" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+
+
+
+
+                {/* MODERN TEMPLATE 6 */}
+                <div className="bg-gray-100 rounded-xl shadow-md p-4">
+                  <div className="relative h-[500px] overflow-hidden">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
+                     <ModernTemplate6
+                      formData={{
+                        fullName: "Alex Johnson",
+                        professionalTitle: "Software Developer",
+                        email: "alexjohnson@email.com",
+                        phoneNumber: "+234 801 234 5678",
+                        location: "Lagos, Nigeria",
+                        linkedIn: "linkedin.com/in/alexjohnson",
+                        portfolio: "alexjohnson.dev",
+                        professionalSummary:
+                          "Creative and detail-oriented software developer with experience building responsive web applications and solving technical problems.",
+                        skills: [
+                          "React.js",
+                          "JavaScript",
+                          "HTML & CSS",
+                          "Tailwind CSS",
+                          "Problem Solving",
+                        ],
+                        educations: [
+                          {
+                            id: 1,
+                            qualification: "B.Sc. Computer Science",
+                            name: "University of Lagos",
+                            fieldOfStudy: "Computer Science",
+                            startDate: "2022",
+                            graduationDate: "2026",
+                          },
+                        ],
+                        workExperience: [
+                          {
+                            id: 1,
+                            jobTitle: "Frontend Developer",
+                            company: "Tech Solutions",
+                            employmentType: "Full-time",
+                            location: "Lagos",
+                            startDate: "2024",
+                            endDate: "Present",
+                            description:
+                              "Developed responsive websites and improved user experiences using React and Tailwind CSS.",
+                          },
+                        ],
+                        certifications: [
+                          {
+                            id: 1,
+                            name: "React Development",
+                            organisation: "Online Academy",
+                            issueDate: "2025",
+                            credentialUrl: "example.com/certificate",
+                          },
+                        ],
+                        projects: [
+                          {
+                            id: 1,
+                            name: "Portfolio Website",
+                            description: "Designed and developed a personal portfolio website.",
+                            technologies: "React, Tailwind CSS",
+                            projectUrl: "alexjohnson.dev",
+                          },
+                        ],
+                        languages: [
+                          {
+                            id: 1,
+                            name: "English",
+                            proficiency: "Fluent",
+                          },
+                        ],
+                      }}
+                    />
+                    </div>
+                  </div>
+
+                  
+                  <div>
+                    <div>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
+                      <p className='text-sm text-gray-500'></p>
+                    </div>
+                    
+
+                    <div className="flex justify-between mt-4 align-center gap-4">
+                      <button
+                        onClick={() => setPreviewTemplate("ModernTemplate6")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
+                      </button>
+
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ModernTemplate6" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             )}
           </div>
@@ -441,6 +695,319 @@ function Templates(){
                   </div>
                 </div>
 
+
+                {/* PROFESSIONAL TEMPLATE 4 */}
+                <div className="bg-gray-100 rounded-xl shadow-md p-4">
+                  <div className="relative h-[500px] overflow-hidden">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
+                      <ProfessionalTemplate4
+                        formData={{
+                          fullName: "Alex Johnson",
+                          professionalTitle: "Software Developer",
+                          email: "alexjohnson@email.com",
+                          phoneNumber: "+234 801 234 5678",
+                          location: "Lagos, Nigeria",
+                          linkedIn: "linkedin.com/in/alexjohnson",
+                          portfolio: "alexjohnson.dev",
+                          professionalSummary:
+                            "Creative and detail-oriented software developer with experience building responsive web applications and solving technical problems.",
+                          skills: [
+                            "React.js",
+                            "JavaScript",
+                            "HTML & CSS",
+                            "Tailwind CSS",
+                            "Problem Solving",
+                          ],
+                          educations: [
+                            {
+                              id: 1,
+                              qualification: "B.Sc. Computer Science",
+                              name: "University of Lagos",
+                              fieldOfStudy: "Computer Science",
+                              startDate: "2022",
+                              graduationDate: "2026",
+                            },
+                          ],
+                          workExperience: [
+                            {
+                              id: 1,
+                              jobTitle: "Frontend Developer",
+                              company: "Tech Solutions",
+                              employmentType: "Full-time",
+                              location: "Lagos",
+                              startDate: "2024",
+                              endDate: "Present",
+                              description:
+                                "Developed responsive websites and improved user experiences using React and Tailwind CSS.",
+                            },
+                          ],
+                          certifications: [
+                            {
+                              id: 1,
+                              name: "React Development",
+                              organisation: "Online Academy",
+                              issueDate: "2025",
+                              credentialUrl: "example.com/certificate",
+                            },
+                          ],
+                          projects: [
+                            {
+                              id: 1,
+                              name: "Portfolio Website",
+                              description: "Designed and developed a personal portfolio website.",
+                              technologies: "React, Tailwind CSS",
+                              projectUrl: "alexjohnson.dev",
+                            },
+                          ],
+                          languages: [
+                            {
+                              id: 1,
+                              name: "English",
+                              proficiency: "Fluent",
+                            },
+                          ],
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  
+                  <div>
+                    <div>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
+                      <p className='text-sm text-gray-500'></p>
+                    </div>
+                    
+
+                    <div className="flex justify-between mt-4 align-center gap-4">
+                      <button
+                        onClick={() => setPreviewTemplate("ProfessionalTemplate4")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
+                      </button>
+
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ProfessionalTemplate4" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+                
+
+
+
+
+                {/* PROFESSIONAL TEMPLATE 5 */}
+                <div className="bg-gray-100 rounded-xl shadow-md p-4">
+                  <div className="relative h-[500px] overflow-hidden">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
+                      <ProfessionalTemplate5
+                      formData={{
+                          fullName: "Alex Johnson",
+                          professionalTitle: "Software Developer",
+                          email: "alexjohnson@email.com",
+                          phoneNumber: "+234 801 234 5678",
+                          location: "Lagos, Nigeria",
+                          linkedIn: "linkedin.com/in/alexjohnson",
+                          portfolio: "alexjohnson.dev",
+                          professionalSummary:
+                            "Creative and detail-oriented software developer with experience building responsive web applications and solving technical problems.",
+                          skills: [
+                            "React.js",
+                            "JavaScript",
+                            "HTML & CSS",
+                            "Tailwind CSS",
+                            "Problem Solving",
+                          ],
+                          educations: [
+                            {
+                              id: 1,
+                              qualification: "B.Sc. Computer Science",
+                              name: "University of Lagos",
+                              fieldOfStudy: "Computer Science",
+                              startDate: "2022",
+                              graduationDate: "2026",
+                            },
+                          ],
+                          workExperience: [
+                            {
+                              id: 1,
+                              jobTitle: "Frontend Developer",
+                              company: "Tech Solutions",
+                              employmentType: "Full-time",
+                              location: "Lagos",
+                              startDate: "2024",
+                              endDate: "Present",
+                              description:
+                                "Developed responsive websites and improved user experiences using React and Tailwind CSS.",
+                            },
+                          ],
+                          certifications: [
+                            {
+                              id: 1,
+                              name: "React Development",
+                              organisation: "Online Academy",
+                              issueDate: "2025",
+                              credentialUrl: "example.com/certificate",
+                            },
+                          ],
+                          projects: [
+                            {
+                              id: 1,
+                              name: "Portfolio Website",
+                              description: "Designed and developed a personal portfolio website.",
+                              technologies: "React, Tailwind CSS",
+                              projectUrl: "alexjohnson.dev",
+                            },
+                          ],
+                          languages: [
+                            {
+                              id: 1,
+                              name: "English",
+                              proficiency: "Fluent",
+                            },
+                          ],
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  
+                  <div>
+                    <div>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
+                      <p className='text-sm text-gray-500'></p>
+                    </div>
+                    
+
+                    <div className="flex justify-between mt-4 align-center gap-4">
+                      <button
+                        onClick={() => setPreviewTemplate("ProfessionalTemplate5 ")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
+                      </button>
+
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ProfessionalTemplate5 " }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+
+
+
+                {/* PROFESSIONAL TEMPLATE 6 */}
+                <div className="bg-gray-100 rounded-xl shadow-md p-4">
+                  <div className="relative h-[500px] overflow-hidden">
+                    <div className="absolute top-1 left-1/2 -translate-x-1/2 origin-top scale-[0.4]">
+                      <ProfessionalTemplate6 
+                      formData={{
+                          fullName: "Alex Johnson",
+                          professionalTitle: "Software Developer",
+                          email: "alexjohnson@email.com",
+                          phoneNumber: "+234 801 234 5678",
+                          location: "Lagos, Nigeria",
+                          linkedIn: "linkedin.com/in/alexjohnson",
+                          portfolio: "alexjohnson.dev",
+                          professionalSummary:
+                            "Creative and detail-oriented software developer with experience building responsive web applications and solving technical problems.",
+                          skills: [
+                            "React.js",
+                            "JavaScript",
+                            "HTML & CSS",
+                            "Tailwind CSS",
+                            "Problem Solving",
+                          ],
+                          educations: [
+                            {
+                              id: 1,
+                              qualification: "B.Sc. Computer Science",
+                              name: "University of Lagos",
+                              fieldOfStudy: "Computer Science",
+                              startDate: "2022",
+                              graduationDate: "2026",
+                            },
+                          ],
+                          workExperience: [
+                            {
+                              id: 1,
+                              jobTitle: "Frontend Developer",
+                              company: "Tech Solutions",
+                              employmentType: "Full-time",
+                              location: "Lagos",
+                              startDate: "2024",
+                              endDate: "Present",
+                              description:
+                                "Developed responsive websites and improved user experiences using React and Tailwind CSS.",
+                            },
+                          ],
+                          certifications: [
+                            {
+                              id: 1,
+                              name: "React Development",
+                              organisation: "Online Academy",
+                              issueDate: "2025",
+                              credentialUrl: "example.com/certificate",
+                            },
+                          ],
+                          projects: [
+                            {
+                              id: 1,
+                              name: "Portfolio Website",
+                              description: "Designed and developed a personal portfolio website.",
+                              technologies: "React, Tailwind CSS",
+                              projectUrl: "alexjohnson.dev",
+                            },
+                          ],
+                          languages: [
+                            {
+                              id: 1,
+                              name: "English",
+                              proficiency: "Fluent",
+                            },
+                          ],
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  
+                  <div>
+                    <div>
+                      <h3 className="text-xl font-bold text-[#1E2F4F] mt-4 mb-2"></h3>
+                      <p className='text-sm text-gray-500'></p>
+                    </div>
+                    
+
+                    <div className="flex justify-between mt-4 align-center gap-4">
+                      <button
+                        onClick={() => setPreviewTemplate("ProfessionalTemplate6")}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full"
+                      >
+                        View Preview
+                      </button>
+
+                      <Link
+                        to="/cv-builder"
+                        state={{ selectedTemplate: "ProfessionalTemplate6" }}
+                        className="mt-4 bg-[#080D2B] hover:bg-[#172B3A] text-white font-bold py-2 px-3 rounded w-full text-center"
+                      >
+                        Use Template
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </div>
