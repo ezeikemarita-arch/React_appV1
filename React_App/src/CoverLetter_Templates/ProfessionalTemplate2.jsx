@@ -1,7 +1,7 @@
 
 function ProfessionalTemplate2({ formData }) {
   return (
-    <div className="w-full min-h-[1123px] bg-white text-gray-800 max-w-full overflow-hidden break-words">
+    <div className="w-full min-h-[1123px] bg-white text-gray-800 max-w-full overflow-hidden break-words shadow-lg rounded-lg">
 
       {/* HEADER */}
       <div className="bg-[#252525] text-white px-10 sm:px-12 py-12">

@@ -1,7 +1,7 @@
 
 function ProfessionalTemplate3({ formData }) {
   return (
-    <div className="w-full min-h-[1123px] bg-white text-gray-800 max-w-full overflow-hidden break-words">
+    <div className="w-full min-h-[1123px] bg-white text-gray-800 max-w-full overflow-hidden break-words shadow-lg rounded-lg">
 
       {/* TOP ACCENT */}
       <div className="h-3 bg-[#263B53]" />

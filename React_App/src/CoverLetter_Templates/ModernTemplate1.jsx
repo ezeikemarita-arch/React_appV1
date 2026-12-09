@@ -1,7 +1,7 @@
 
 function ModernTemplate1({ formData }) {
   return (
-    <div className="w-full min-h-[1123px] bg-white text-gray-800 max-w-full overflow-hidden break-words">
+    <div className="w-full min-h-[1123px] bg-white text-gray-800 max-w-full overflow-hidden break-words shadow-xl rounded-lg">
 
       {/* HEADER */}
       <div className="bg-[#080D2B] text-white px-10 py-12">

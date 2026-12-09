@@ -432,29 +432,112 @@ function CoverLetterPage() {
                 Choose Template
               </label>
 
-              <select
-                value={selectedTemplate}
-                onChange={(e) => setSelectedTemplate(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-blue-600"
-              >
-                <optgroup label="Modern Templates">
-                  <option value="ModernTemplate1">Modern Template 1</option>
-                  <option value="ModernTemplate2">Modern Template 2</option>
-                  <option value="ModernTemplate3">Modern Template 3</option>
-                </optgroup>
+              <div className="relative w-full">
 
-                <optgroup label="Professional Templates">
-                  <option value="ProfessionalTemplate1">Professional Template 1</option>
-                  <option value="ProfessionalTemplate2">Professional Template 2</option>
-                  <option value="ProfessionalTemplate3">Professional Template 3</option>
-                </optgroup>
+                {/* DROPDOWN BUTTON */}
+                <button
+                  type="button"
+                  onClick={() => setIsTemplateOpen(!isTemplateOpen)}
+                  className="w-full flex items-center justify-between bg-[#0B102B] text-white px-5 py-4 rounded-xl shadow-md hover:bg-[#17234A] transition-all duration-300"
+                >
+                  <span className="font-medium">
+                    {selectedTemplate.replace(/([A-Z])/g, " $1").trim()}
+                  </span>
 
-                <optgroup label="Graduate Templates">
-                  <option value="GraduateTemplate1">Graduate Template 1</option>
-                  <option value="GraduateTemplate2">Graduate Template 2</option>
-                  <option value="GraduateTemplate3">Graduate Template 3</option>
-                </optgroup>
-              </select>
+                  <span className={`transition-transform duration-300 ${
+                    isTemplateOpen ? "rotate-180" : ""
+                  }`}>
+                    ▼
+                  </span>
+                </button>
+
+                {/* DROPDOWN MENU */}
+                {isTemplateOpen && (
+                  <div className="absolute top-full left-0 mt-2 w-full bg-white rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden max-h-80 overflow-y-auto">
+
+                    {/* MODERN */}
+                    <div className="px-4 py-3">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-2">
+                        Modern Templates
+                      </h3>
+
+                      {["ModernTemplate1", "ModernTemplate2", "ModernTemplate3"].map((template, index) => (
+                        <button
+                          key={template}
+                          type="button"
+                          onClick={() => {
+                            setSelectedTemplate(template);
+                            setIsTemplateOpen(false);
+                          }}
+                          className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-all ${
+                            selectedTemplate === template
+                              ? "bg-[#0B102B] text-white shadow-md"
+                              : "text-gray-700 hover:bg-blue-50 hover:text-blue-700"
+                          }`}
+                        >
+                          Modern Template {index + 1}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="border-t border-gray-100" />
+
+                    {/* PROFESSIONAL */}
+                    <div className="px-4 py-3">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-purple-600 mb-2">
+                        Professional Templates
+                      </h3>
+
+                      {["ProfessionalTemplate1", "ProfessionalTemplate2", "ProfessionalTemplate3"].map((template, index) => (
+                        <button
+                          key={template}
+                          type="button"
+                          onClick={() => {
+                            setSelectedTemplate(template);
+                            setIsTemplateOpen(false);
+                          }}
+                          className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-all ${
+                            selectedTemplate === template
+                              ? "bg-[#0B102B] text-white shadow-md"
+                              : "text-gray-700 hover:bg-purple-50 hover:text-purple-700"
+                          }`}
+                        >
+                          Professional Template {index + 1}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="border-t border-gray-100" />
+
+                    {/* GRADUATE */}
+                    <div className="px-4 py-3">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-2">
+                        Graduate Templates
+                      </h3>
+
+                      {["GraduateTemplate1", "GraduateTemplate2", "GraduateTemplate3"].map((template, index) => (
+                        <button
+                          key={template}
+                          type="button"
+                          onClick={() => {
+                            setSelectedTemplate(template);
+                            setIsTemplateOpen(false);
+                          }}
+                          className={`w-full text-left px-4 py-3 rounded-lg text-sm transition-all ${
+                            selectedTemplate === template
+                              ? "bg-[#0B102B] text-white shadow-md"
+                              : "text-gray-700 hover:bg-indigo-50 hover:text-indigo-700"
+                          }`}
+                        >
+                          Graduate Template {index + 1}
+                        </button>
+                      ))}
+                    </div>
+
+                  </div>
+                )}
+
+              </div>
             </div>
           </div>
 

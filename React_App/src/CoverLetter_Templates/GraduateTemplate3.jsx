@@ -1,7 +1,7 @@
 
 function GraduateTemplate3({ formData }) {
   return (
-    <div className="bg-white min-h-[1123px] p-8 sm:p-12 text-gray-700 font-sans max-w-full overflow-hidden break-words">
+    <div className="bg-white min-h-[1123px] p-8 sm:p-12 text-gray-700 font-sans max-w-full overflow-hidden break-words shadow-lg rounded-lg">
       {/* HEADER */}
       <div className="border-b-2 border-purple-700 pb-6 mb-8">
         <h1 className="text-3xl sm:text-4xl font-bold text-purple-900">
